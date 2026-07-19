@@ -1,24 +1,71 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/landing/Nav";
+import { Hero } from "@/components/landing/Hero";
+import { Problem, Solution, Features, Platforms, HowItWorks, WhyCroas, Testimonials } from "@/components/landing/Sections";
+import { Faq } from "@/components/landing/Faq";
+import { Waitlist } from "@/components/landing/Waitlist";
+import { Footer } from "@/components/landing/Footer";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "CROAS — Stop Guessing Your Ad Budget" },
+      {
+        name: "description",
+        content:
+          "AI-powered ad budget forecasting. Predict ROAS, CPA, revenue and profit before launching campaigns on Google, Meta, TikTok, LinkedIn and more.",
+      },
+      { property: "og:title", content: "CROAS — AI Ad Budget Forecasting" },
+      {
+        property: "og:description",
+        content: "Know exactly how much to spend before launching your next campaign.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "CROAS — Stop Guessing Your Ad Budget" },
+      {
+        name: "twitter:description",
+        content: "AI-powered advertising budget forecasting for marketers, agencies and e-commerce brands.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "CROAS",
+          applicationCategory: "BusinessApplication",
+          description:
+            "AI-powered advertising budget forecasting platform. Predict ROAS, CPA, revenue and profit before launching ad campaigns.",
+          operatingSystem: "Web",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }),
+      },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative min-h-screen overflow-x-clip">
+      <Nav />
+      <main>
+        <Hero />
+        <Problem />
+        <Solution />
+        <Features />
+        <Platforms />
+        <HowItWorks />
+        <WhyCroas />
+        <Testimonials />
+        <Faq />
+        <Waitlist />
+      </main>
+      <Footer />
     </div>
   );
 }
