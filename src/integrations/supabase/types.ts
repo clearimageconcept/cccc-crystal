@@ -14,7 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      waitlist: {
+        Row: {
+          biggest_challenge: string | null
+          business_type: string | null
+          company: string | null
+          country: string | null
+          created_at: string
+          email: string
+          first_name: string
+          id: string
+          job_title: string | null
+          last_name: string
+          monthly_ad_budget: string | null
+          preferred_platform: string | null
+          receive_updates: boolean
+        }
+        Insert: {
+          biggest_challenge?: string | null
+          business_type?: string | null
+          company?: string | null
+          country?: string | null
+          created_at?: string
+          email: string
+          first_name: string
+          id?: string
+          job_title?: string | null
+          last_name: string
+          monthly_ad_budget?: string | null
+          preferred_platform?: string | null
+          receive_updates?: boolean
+        }
+        Update: {
+          biggest_challenge?: string | null
+          business_type?: string | null
+          company?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: string
+          job_title?: string | null
+          last_name?: string
+          monthly_ad_budget?: string | null
+          preferred_platform?: string | null
+          receive_updates?: boolean
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
