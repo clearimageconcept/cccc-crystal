@@ -54,7 +54,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       receive_updates: data.receive_updates,
     };
 
-    const { error } = await supabase.from("waitlist").insert(payload);
+    const { error } = await (supabase.from as any)("waitlist").insert(payload);
     if (error) {
       if (error.code === "23505") {
         return { ok: false as const, code: "duplicate" as const, message: "This email is already on the waitlist." };
