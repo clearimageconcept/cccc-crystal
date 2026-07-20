@@ -1,17 +1,33 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { CheckCircle2, Loader2, AlertCircle, Check } from "lucide-react";
 import { joinWaitlist } from "@/lib/waitlist.functions";
 import { SectionHeader } from "./Sections";
 
-const platforms = ["Google Ads", "Meta Ads", "TikTok Ads", "LinkedIn Ads", "Pinterest Ads", "Reddit Ads", "Snapchat Ads", "X (Twitter)"];
-const businessTypes = ["Agency", "E-commerce", "SaaS", "Small business", "Startup", "Freelancer", "Other"];
+const platforms = [
+  "Google Ads",
+  "Meta Ads",
+  "TikTok Ads",
+  "LinkedIn Ads",
+  "Pinterest Ads",
+  "Reddit Ads",
+  "Snapchat Ads",
+  "X (Twitter)",
+];
+const businessTypes = ["Agency", "E-commerce", "SaaS", "Small business", "Startup", "Freelancer", "Individual", "Other"];
 const budgets = ["<$1k / mo", "$1k – $5k", "$5k – $20k", "$20k – $100k", "$100k+"];
 
 export function Waitlist() {
   const submit = useServerFn(joinWaitlist);
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState<string>("");
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
+
+  function togglePlatform(p: string) {
+    setSelectedPlatforms((prev) =>
+      prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]
+    );
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,7 +43,7 @@ export function Waitlist() {
       country: String(fd.get("country") ?? ""),
       business_type: String(fd.get("business_type") ?? ""),
       monthly_ad_budget: String(fd.get("monthly_ad_budget") ?? ""),
-      preferred_platform: String(fd.get("preferred_platform") ?? ""),
+      preferred_platform: selectedPlatforms,
       biggest_challenge: String(fd.get("biggest_challenge") ?? ""),
       receive_updates: fd.get("receive_updates") === "on",
     };
@@ -56,7 +72,7 @@ export function Waitlist() {
         />
 
         <div className="relative">
-          <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-primary/30 to-cyan/30 blur-2xl opacity-60 pointer-events-none" />
+          <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-violet/30 to-cyan/30 blur-2xl opacity-60 pointer-events-none" />
           <div className="glass-strong relative rounded-3xl p-6 md:p-8">
             {state === "success" ? (
               <div className="flex flex-col items-center text-center py-10">
@@ -69,30 +85,72 @@ export function Waitlist() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="space-y-4">
+              <form onSubmit={onSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Field label="First name *" name="first_name" required />
-                  <Field label="Last name *" name="last_name" required />
+                  <Field label="First name" name="first_name" required />
+                  <Field label="Last name" name="last_name" required />
                 </div>
-                <Field label="Work email *" name="email" type="email" required />
+
+                <label className="block">
+                  <span className="flex items-center justify-between text-sm">
+                    <span className="text-foreground/90 font-medium">Email</span>
+                    <span className="text-[11px] text-muted-foreground">Work email preferred — personal welcome</span>
+                  </span>
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                    className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
+                  />
+                </label>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Field label="Company" name="company" />
-                  <Field label="Job title" name="job_title" />
+                  <Field label="Company (optional)" name="company" />
+                  <Field label="Job title (optional)" name="job_title" />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Field label="Country" name="country" />
-                  <Select label="Business type" name="business_type" options={businessTypes} />
+                  <Select label="I am a…" name="business_type" options={businessTypes} />
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Select label="Monthly ad budget" name="monthly_ad_budget" options={budgets} />
-                  <Select label="Preferred platform" name="preferred_platform" options={platforms} />
+                <Select label="Monthly ad budget" name="monthly_ad_budget" options={budgets} />
+
+                {/* Multi-select platforms */}
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-foreground/90 font-medium">Preferred platforms</span>
+                    <span className="text-[11px] text-muted-foreground">
+                      Select one or more
+                    </span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {platforms.map((p) => {
+                      const active = selectedPlatforms.includes(p);
+                      return (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => togglePlatform(p)}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                            active
+                              ? "border-violet/50 bg-violet/15 text-white shadow-[0_4px_20px_-8px_var(--violet)]"
+                              : "border-white/10 bg-white/[0.03] text-muted-foreground hover:text-foreground hover:border-white/20"
+                          }`}
+                        >
+                          {active && <Check className="h-3 w-3" />}
+                          {p}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
+
                 <label className="block">
-                  <span className="text-sm text-muted-foreground">Biggest marketing challenge</span>
+                  <span className="text-sm text-foreground/90 font-medium">Biggest marketing challenge</span>
                   <textarea
                     name="biggest_challenge"
                     rows={3}
-                    className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-primary/60 focus:bg-white/[0.05] transition"
+                    className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
                     placeholder="What's holding your ad performance back?"
                   />
                 </label>
@@ -102,7 +160,7 @@ export function Waitlist() {
                     type="checkbox"
                     name="receive_updates"
                     defaultChecked
-                    className="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/5 accent-primary"
+                    className="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/5 accent-violet"
                   />
                   Send me product updates and launch news.
                 </label>
@@ -154,12 +212,12 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-sm text-foreground/90 font-medium">{label}</span>
       <input
         name={name}
         type={type}
         required={required}
-        className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-primary/60 focus:bg-white/[0.05] transition"
+        className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
       />
     </label>
   );
@@ -168,11 +226,11 @@ function Field({
 function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
   return (
     <label className="block">
-      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-sm text-foreground/90 font-medium">{label}</span>
       <select
         name={name}
         defaultValue=""
-        className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-primary/60 focus:bg-white/[0.05] transition"
+        className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
       >
         <option value="" className="bg-background">Select…</option>
         {options.map((o) => (

@@ -12,7 +12,14 @@ const waitlistSchema = z.object({
   country: z.string().trim().max(80).optional().or(z.literal("")),
   business_type: z.string().trim().max(80).optional().or(z.literal("")),
   monthly_ad_budget: z.string().trim().max(80).optional().or(z.literal("")),
-  preferred_platform: z.string().trim().max(80).optional().or(z.literal("")),
+  preferred_platform: z
+    .union([z.string(), z.array(z.string())])
+    .optional()
+    .transform((v) => {
+      if (!v) return "";
+      if (Array.isArray(v)) return v.join(", ").slice(0, 400);
+      return v.slice(0, 400);
+    }),
   biggest_challenge: z.string().trim().max(1000).optional().or(z.literal("")),
   receive_updates: z.boolean().default(true),
 });
