@@ -32,6 +32,7 @@
   --color-ring: var(--ring);
   --color-cyan: var(--cyan);
   --color-cyan-foreground: var(--cyan-foreground);
+  --color-violet: var(--violet);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -48,10 +49,11 @@
   --popover: oklch(0.19 0.03 260);
   --popover-foreground: oklch(0.98 0.005 250);
 
-  --primary: oklch(0.62 0.19 258);         /* #2563EB blue */
+  --primary: oklch(0.58 0.22 285);         /* violet/purple */
   --primary-foreground: oklch(0.99 0.005 250);
-  --cyan: oklch(0.78 0.14 200);            /* #06B6D4 cyan */
+  --cyan: oklch(0.68 0.19 250);            /* electric blue */
   --cyan-foreground: oklch(0.15 0.03 260);
+  --violet: oklch(0.62 0.24 300);          /* accent purple */
 
   --secondary: oklch(0.24 0.03 260);
   --secondary-foreground: oklch(0.98 0.005 250);
@@ -67,13 +69,13 @@
   --ring: oklch(0.62 0.19 258);
 
   /* Gradients & shadows */
-  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.4 0.22 258 / 0.35), transparent 70%),
-                   radial-gradient(ellipse 60% 50% at 80% 30%, oklch(0.55 0.18 200 / 0.25), transparent 70%),
-                   radial-gradient(ellipse 60% 40% at 10% 20%, oklch(0.4 0.18 280 / 0.25), transparent 70%);
-  --gradient-primary: linear-gradient(135deg, oklch(0.62 0.19 258), oklch(0.7 0.16 220));
-  --gradient-text: linear-gradient(135deg, oklch(0.98 0.005 250) 0%, oklch(0.78 0.14 200) 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.5 0.24 285 / 0.4), transparent 70%),
+                   radial-gradient(ellipse 60% 50% at 80% 30%, oklch(0.55 0.22 250 / 0.28), transparent 70%),
+                   radial-gradient(ellipse 60% 40% at 10% 20%, oklch(0.5 0.24 300 / 0.28), transparent 70%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.58 0.22 285), oklch(0.68 0.19 250));
+  --gradient-text: linear-gradient(135deg, oklch(0.98 0.005 250) 0%, oklch(0.68 0.22 280) 60%, oklch(0.68 0.19 250) 100%);
   --gradient-card: linear-gradient(180deg, oklch(1 0 0 / 0.04), oklch(1 0 0 / 0.01));
-  --shadow-glow: 0 0 60px -10px oklch(0.62 0.19 258 / 0.6);
+  --shadow-glow: 0 0 60px -10px oklch(0.58 0.24 285 / 0.6);
   --shadow-elegant: 0 20px 50px -15px oklch(0 0 0 / 0.5);
   --shadow-card: 0 8px 32px -8px oklch(0 0 0 / 0.4);
 }
