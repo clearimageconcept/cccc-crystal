@@ -1,4 +1,4 @@
-import { ArrowRight, TrendingUp, DollarSign, Target } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { DashboardMock } from "./DashboardMock";
 import { PhoneMock } from "./PhoneMock";
 

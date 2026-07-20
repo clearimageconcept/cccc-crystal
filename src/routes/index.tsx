@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/landing/Nav";
 import { Hero } from "@/components/landing/Hero";
-import { Problem, Solution, Features, Platforms, HowItWorks, WhyCroas, Testimonials } from "@/components/landing/Sections";
+import { Problem, Features, Platforms, HowItWorks, Testimonials } from "@/components/landing/Sections";
+import { Solution } from "@/components/landing/Solution";
+import { WhyCroas } from "@/components/landing/WhyCroas";
 import { Faq } from "@/components/landing/Faq";
 import { Waitlist } from "@/components/landing/Waitlist";
 import { Footer } from "@/components/landing/Footer";
