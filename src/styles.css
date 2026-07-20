@@ -48,10 +48,11 @@
   --popover: oklch(0.19 0.03 260);
   --popover-foreground: oklch(0.98 0.005 250);
 
-  --primary: oklch(0.62 0.19 258);         /* #2563EB blue */
+  --primary: oklch(0.58 0.22 285);         /* violet/purple */
   --primary-foreground: oklch(0.99 0.005 250);
-  --cyan: oklch(0.78 0.14 200);            /* #06B6D4 cyan */
+  --cyan: oklch(0.68 0.19 250);            /* electric blue */
   --cyan-foreground: oklch(0.15 0.03 260);
+  --violet: oklch(0.62 0.24 300);          /* accent purple */
 
   --secondary: oklch(0.24 0.03 260);
   --secondary-foreground: oklch(0.98 0.005 250);
