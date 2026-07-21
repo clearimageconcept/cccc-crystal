@@ -18,7 +18,7 @@ const bullets = [
   },
 ];
 
-const transform = [
+const transform: [string, string][] = [
   ["Guesswork", "Data-driven certainty"],
   ["Manual spreadsheets", "AI-powered models"],
   ["Spend to learn", "Learn before you spend"],
@@ -31,9 +31,8 @@ export function Solution() {
     <section className="relative py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-          {/* Left: manifesto */}
           <div>
-            <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-tight leading-[1.05]">
+            <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-tight leading-[1.05] text-[color:var(--ink)]">
               Predict the future.
               <br />
               <span className="gradient-text">Don't wait for it.</span>
@@ -47,11 +46,11 @@ export function Solution() {
             <div className="mt-10 space-y-6">
               {bullets.map((b) => (
                 <div key={b.t} className="flex gap-4 group">
-                  <div className="shrink-0 flex h-11 w-11 items-center justify-center rounded-xl border border-violet/30 bg-violet/10 text-violet transition group-hover:scale-105 group-hover:bg-violet/15">
+                  <div className="shrink-0 flex h-11 w-11 items-center justify-center rounded-xl border border-violet-100 bg-violet-50 text-violet-700 transition group-hover:scale-105">
                     {b.i}
                   </div>
                   <div>
-                    <div className="font-display text-lg font-semibold">
+                    <div className="font-display text-lg font-semibold text-slate-900">
                       {b.t}
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground leading-relaxed max-w-md">
@@ -63,31 +62,29 @@ export function Solution() {
             </div>
           </div>
 
-          {/* Right: transformation card */}
           <div className="relative">
-            <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-gradient-to-br from-violet/30 to-cyan/20 blur-3xl opacity-60" />
-            <div className="relative glass-strong rounded-3xl p-7 md:p-8 shadow-elegant">
+            <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-gradient-to-br from-violet-200/50 to-blue-200/40 blur-3xl" />
+            <div className="relative rounded-3xl bg-white border border-border p-7 md:p-8 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.2)]">
               <div className="flex items-center justify-between">
-                <div className="font-display text-xl font-semibold">
+                <div className="font-display text-xl font-semibold text-slate-900">
                   The Transformation
                 </div>
-                <span className="text-[10px] uppercase tracking-widest text-cyan">
+                <span className="text-[10px] uppercase tracking-widest text-violet-700 font-semibold">
                   Before → After
                 </span>
               </div>
 
               <div className="mt-6 space-y-3">
-                {transform.map(([from, to], idx) => (
+                {transform.map(([from, to]) => (
                   <div
                     key={from}
-                    className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.02] px-4 py-3.5 hover:border-violet/30 hover:bg-white/[0.04] transition"
-                    style={{ animationDelay: `${idx * 60}ms` }}
+                    className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl border border-border bg-slate-50/50 px-4 py-3.5 hover:border-violet-200 hover:bg-violet-50/40 transition"
                   >
-                    <span className="text-sm text-muted-foreground line-through decoration-destructive/60 decoration-[1.5px]">
+                    <span className="text-sm text-slate-500 line-through decoration-rose-300 decoration-[1.5px]">
                       {from}
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-cyan/70" />
-                    <span className="text-sm font-medium text-cyan">
+                    <ArrowRight className="h-3.5 w-3.5 text-violet-500" />
+                    <span className="text-sm font-medium text-slate-900">
                       {to}
                     </span>
                   </div>

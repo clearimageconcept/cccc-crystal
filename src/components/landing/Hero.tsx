@@ -1,48 +1,76 @@
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  SiGoogleads,
+  SiMeta,
+  SiTiktok,
+  SiPinterest,
+  SiReddit,
+} from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { DashboardMock } from "./DashboardMock";
 import { PhoneMock } from "./PhoneMock";
 
 export function Hero() {
   return (
     <section id="top" className="relative pt-32 pb-32 overflow-hidden">
-      {/* Ambient background */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
         <div
-          className="absolute inset-0 opacity-[0.15]"
+          className="absolute inset-0 opacity-[0.35]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+              "linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
-            maskImage: "radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 80%)",
+            maskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 80%)",
           }}
         />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       </div>
 
       <div className="mx-auto max-w-6xl px-6 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs text-muted-foreground animate-in fade-in slide-in-from-bottom-2 duration-700">
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-white/60 backdrop-blur px-4 py-1.5 text-xs text-muted-foreground shadow-sm"
+        >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600" />
           </span>
           Early access open — 2,000+ marketers waiting
-        </div>
+        </motion.div>
 
-        <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold leading-[1.05] tracking-tight animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <motion.h1
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.05 }}
+          className="mt-6 font-display text-5xl md:text-7xl font-semibold leading-[1.03] tracking-tight text-[color:var(--ink)]"
+        >
           Stop guessing your <br />
-          <span className="gradient-text animate-gradient bg-[linear-gradient(90deg,#fff,oklch(0.7_0.22_290),oklch(0.68_0.19_250),#fff)] bg-clip-text text-transparent">
+          <span className="gradient-text animate-gradient bg-[linear-gradient(90deg,#8b5cf6,#3b82f6,#8b5cf6)] bg-clip-text text-transparent">
             ad budget.
           </span>
-        </h1>
+        </motion.h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground animate-in fade-in slide-in-from-bottom-6 duration-1000">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground"
+        >
           Know exactly how much to spend before launching your next campaign.
           AI-powered forecasting for ROAS, CPA, revenue and profit — with
           confidence, on every platform.
-        </p>
+        </motion.p>
 
-        <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 animate-in fade-in duration-1000">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.25 }}
+          className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3"
+        >
           <a
             href="#waitlist"
             className="btn-primary group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium"
@@ -52,79 +80,97 @@ export function Hero() {
           </a>
           <a
             href="#how"
-            className="glass inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm text-foreground/90 hover:text-foreground hover:bg-white/[0.06] transition"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-6 py-3.5 text-sm text-foreground hover:bg-accent transition"
           >
             See how it works
           </a>
-        </div>
+        </motion.div>
 
-        {/* Showcase: laptop + phone with floating cards in front */}
+        {/* Showcase */}
         <div className="relative mt-20 lg:mt-24">
-          {/* Aurora glow behind */}
-          <div className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-gradient-to-r from-violet/40 via-primary/30 to-cyan/40 blur-3xl opacity-60" />
+          <div className="pointer-events-none absolute -inset-12 rounded-[3rem] bg-gradient-to-br from-violet-300/30 via-blue-200/20 to-fuchsia-200/30 blur-3xl" />
 
           <div className="relative mx-auto max-w-5xl">
-            {/* Laptop mock */}
-            <div className="relative animate-in fade-in zoom-in-95 duration-1000">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.2 }}
+              className="relative"
+            >
               <DashboardMock />
-              {/* Laptop base */}
-              <div className="mx-auto -mt-1 h-3 w-[92%] rounded-b-2xl bg-gradient-to-b from-white/10 to-white/[0.02] border-x border-b border-white/10" />
-              <div className="mx-auto mt-1 h-1.5 w-[40%] rounded-full bg-white/5" />
-            </div>
+              <div className="mx-auto -mt-1 h-3 w-[92%] rounded-b-2xl bg-gradient-to-b from-slate-200 to-slate-100 border-x border-b border-slate-200" />
+              <div className="mx-auto mt-1 h-1.5 w-[40%] rounded-full bg-slate-200" />
+            </motion.div>
 
-            {/* Floating cards positioned in front of the laptop screen */}
-            <div className="absolute -top-4 -left-4 md:-left-10 z-20 animate-float">
-              <StatCard
-                label="Predicted ROAS"
-                value="4.2x"
-                sub="+18% accuracy"
-                subTone="up"
-                accent="violet"
-              />
-            </div>
+            {/* Floating cards */}
+            <motion.div
+              initial={{ opacity: 0, x: -30, y: -10 }}
+              animate={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.9 }}
+              className="absolute -top-6 -left-4 md:-left-10 z-20 animate-float"
+            >
+              <StatCard label="Predicted ROAS" value="4.2x" sub="+18% accuracy" accent="violet" />
+            </motion.div>
 
-            <div className="absolute top-1/3 -right-4 md:-right-10 z-20 animate-float-slow">
-              <StatCard
-                label="Est. CPC"
-                value="$1.24"
-                sub="Optimal"
-                subTone="down"
-                accent="cyan"
-              />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 1.1 }}
+              className="absolute top-1/3 -right-4 md:-right-10 z-20 animate-float-slow"
+            >
+              <StatCard label="Est. CPC" value="$1.24" sub="Optimal" accent="cyan" />
+            </motion.div>
 
-            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-20 animate-float">
-              <StatCard
-                label="Target ROI"
-                value="340%"
-                progress={78}
-                accent="primary"
-              />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 1.3 }}
+              className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-20 animate-float"
+            >
+              <StatCard label="Target ROI" value="340%" progress={78} accent="primary" />
+            </motion.div>
 
-            {/* Phone mock — right side, overlapping */}
-            <div className="hidden md:block absolute -bottom-16 -right-10 lg:-right-20 z-30 animate-in fade-in slide-in-from-right-10 duration-1000">
+            {/* Phone overlap */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, delay: 0.6 }}
+              className="hidden md:block absolute -bottom-16 -right-10 lg:-right-20 z-30"
+            >
               <PhoneMock />
-            </div>
+            </motion.div>
           </div>
 
-          {/* Mobile phone (stacked under on small) */}
-          <div className="mt-10 md:hidden flex justify-center">
+          <div className="mt-12 md:hidden flex justify-center">
             <PhoneMock />
           </div>
         </div>
 
-        {/* Trust bar */}
-        <div className="mt-24 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-xs uppercase tracking-[0.2em] text-muted-foreground/70">
-          <span>Google Ads</span>
-          <span>Meta</span>
-          <span>TikTok</span>
-          <span>LinkedIn</span>
-          <span>Pinterest</span>
-          <span>Reddit</span>
+        {/* Trust bar with real logos */}
+        <div className="mt-28">
+          <div className="text-[10px] uppercase tracking-[0.25em] text-slate-400 text-center mb-6">
+            Forecasts across every major ad platform
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-slate-500">
+            <PlatformBadge icon={<SiGoogleads />} name="Google Ads" />
+            <PlatformBadge icon={<SiMeta />} name="Meta" />
+            <PlatformBadge icon={<SiTiktok />} name="TikTok" />
+            <PlatformBadge icon={<FaLinkedin />} name="LinkedIn" />
+            <PlatformBadge icon={<SiPinterest />} name="Pinterest" />
+            <PlatformBadge icon={<SiReddit />} name="Reddit" />
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function PlatformBadge({ icon, name }: { icon: React.ReactNode; name: string }) {
+  return (
+    <div className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition">
+      <span className="text-lg">{icon}</span>
+      {name}
+    </div>
   );
 }
 
@@ -132,47 +178,41 @@ function StatCard({
   label,
   value,
   sub,
-  subTone,
   progress,
   accent,
 }: {
   label: string;
   value: string;
   sub?: string;
-  subTone?: "up" | "down";
   progress?: number;
   accent: "violet" | "cyan" | "primary";
 }) {
   const ring =
     accent === "violet"
-      ? "border-violet/40 shadow-[0_20px_60px_-20px_var(--violet)]"
+      ? "border-violet-200 shadow-[0_20px_50px_-20px_rgba(139,92,246,0.35)]"
       : accent === "cyan"
-      ? "border-cyan/40 shadow-[0_20px_60px_-20px_var(--cyan)]"
-      : "border-primary/40 shadow-[0_20px_60px_-20px_var(--primary)]";
+      ? "border-blue-200 shadow-[0_20px_50px_-20px_rgba(59,130,246,0.35)]"
+      : "border-fuchsia-200 shadow-[0_20px_50px_-20px_rgba(217,70,239,0.3)]";
   return (
     <div
-      className={`glass-strong rounded-2xl border ${ring} px-5 py-4 min-w-[180px] text-left backdrop-blur-2xl`}
+      className={`rounded-2xl border ${ring} bg-white/95 backdrop-blur-xl px-5 py-4 min-w-[180px] text-left`}
     >
-      <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground">
+      <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500">
         {label}
       </div>
-      <div className="mt-1.5 font-display text-3xl font-semibold text-white leading-none">
+      <div className="mt-1.5 font-display text-3xl font-semibold text-slate-900 leading-none tabular-nums">
         {value}
       </div>
       {sub && (
-        <div
-          className={`mt-2 text-xs font-medium ${
-            subTone === "down" ? "text-cyan" : "text-emerald-400"
-          }`}
-        >
-          {subTone === "up" ? "↑" : "↓"} {sub}
-        </div>
+        <div className="mt-2 text-xs font-medium text-emerald-600">↑ {sub}</div>
       )}
       {typeof progress === "number" && (
-        <div className="mt-3 h-1.5 rounded-full bg-white/10 overflow-hidden">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-violet to-cyan"
-            style={{ width: `${progress}%` }}
+        <div className="mt-3 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+          <motion.div
+            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-blue-500"
+            initial={{ width: 0 }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 1.4, delay: 1.5, ease: "easeOut" }}
           />
         </div>
       )}

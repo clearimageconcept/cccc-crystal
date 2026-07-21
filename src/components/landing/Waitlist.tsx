@@ -1,18 +1,28 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, AlertCircle, Check } from "lucide-react";
+import {
+  SiGoogleads,
+  SiMeta,
+  SiTiktok,
+  SiPinterest,
+  SiReddit,
+  SiSnapchat,
+  SiX,
+} from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { joinWaitlist } from "@/lib/waitlist.functions";
 import { SectionHeader } from "./Sections";
 
-const platforms = [
-  "Google Ads",
-  "Meta Ads",
-  "TikTok Ads",
-  "LinkedIn Ads",
-  "Pinterest Ads",
-  "Reddit Ads",
-  "Snapchat Ads",
-  "X (Twitter)",
+const platforms: { name: string; icon: React.ReactNode }[] = [
+  { name: "Google Ads", icon: <SiGoogleads /> },
+  { name: "Meta Ads", icon: <SiMeta /> },
+  { name: "TikTok Ads", icon: <SiTiktok /> },
+  { name: "LinkedIn Ads", icon: <FaLinkedin /> },
+  { name: "Pinterest Ads", icon: <SiPinterest /> },
+  { name: "Reddit Ads", icon: <SiReddit /> },
+  { name: "Snapchat Ads", icon: <SiSnapchat /> },
+  { name: "X (Twitter)", icon: <SiX /> },
 ];
 const businessTypes = ["Agency", "E-commerce", "SaaS", "Small business", "Startup", "Freelancer", "Individual", "Other"];
 const budgets = ["<$1k / mo", "$1k – $5k", "$5k – $20k", "$20k – $100k", "$100k+"];
@@ -50,9 +60,8 @@ export function Waitlist() {
 
     try {
       const res = await submit({ data });
-      if (res.ok) {
-        setState("success");
-      } else {
+      if (res.ok) setState("success");
+      else {
         setState("error");
         setMessage(res.message);
       }
@@ -72,14 +81,14 @@ export function Waitlist() {
         />
 
         <div className="relative">
-          <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-violet/30 to-cyan/30 blur-2xl opacity-60 pointer-events-none" />
-          <div className="glass-strong relative rounded-3xl p-6 md:p-8">
+          <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-violet-300/40 to-blue-300/40 blur-2xl pointer-events-none" />
+          <div className="relative rounded-3xl border border-border bg-white p-6 md:p-8 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.2)]">
             {state === "success" ? (
               <div className="flex flex-col items-center text-center py-10">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cyan/20 text-cyan">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-blue-500 text-white">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-semibold">You're on the list.</h3>
+                <h3 className="mt-4 font-display text-2xl font-semibold text-slate-900">You're on the list.</h3>
                 <p className="mt-2 text-muted-foreground max-w-md">
                   We'll email you before public launch. Watch your inbox — early access spots go out in waves.
                 </p>
@@ -93,7 +102,7 @@ export function Waitlist() {
 
                 <label className="block">
                   <span className="flex items-center justify-between text-sm">
-                    <span className="text-foreground/90 font-medium">Email</span>
+                    <span className="text-slate-800 font-medium">Email</span>
                     <span className="text-[11px] text-muted-foreground">Work email preferred — personal welcome</span>
                   </span>
                   <input
@@ -101,7 +110,7 @@ export function Waitlist() {
                     type="email"
                     required
                     placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
+                    className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
                   />
                 </label>
 
@@ -115,30 +124,27 @@ export function Waitlist() {
                 </div>
                 <Select label="Monthly ad budget" name="monthly_ad_budget" options={budgets} />
 
-                {/* Multi-select platforms */}
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-foreground/90 font-medium">Preferred platforms</span>
-                    <span className="text-[11px] text-muted-foreground">
-                      Select one or more
-                    </span>
+                    <span className="text-sm text-slate-800 font-medium">Preferred platforms</span>
+                    <span className="text-[11px] text-muted-foreground">Select one or more</span>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {platforms.map((p) => {
-                      const active = selectedPlatforms.includes(p);
+                      const active = selectedPlatforms.includes(p.name);
                       return (
                         <button
-                          key={p}
+                          key={p.name}
                           type="button"
-                          onClick={() => togglePlatform(p)}
+                          onClick={() => togglePlatform(p.name)}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                             active
-                              ? "border-violet/50 bg-violet/15 text-white shadow-[0_4px_20px_-8px_var(--violet)]"
-                              : "border-white/10 bg-white/[0.03] text-muted-foreground hover:text-foreground hover:border-white/20"
+                              ? "border-violet-300 bg-violet-50 text-violet-700 shadow-[0_4px_14px_-6px_rgba(139,92,246,0.45)]"
+                              : "border-border bg-white text-slate-600 hover:text-slate-900 hover:border-slate-300"
                           }`}
                         >
-                          {active && <Check className="h-3 w-3" />}
-                          {p}
+                          {active ? <Check className="h-3 w-3" /> : <span className="text-sm">{p.icon}</span>}
+                          {p.name}
                         </button>
                       );
                     })}
@@ -146,27 +152,22 @@ export function Waitlist() {
                 </div>
 
                 <label className="block">
-                  <span className="text-sm text-foreground/90 font-medium">Biggest marketing challenge</span>
+                  <span className="text-sm text-slate-800 font-medium">Biggest marketing challenge</span>
                   <textarea
                     name="biggest_challenge"
                     rows={3}
-                    className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
+                    className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
                     placeholder="What's holding your ad performance back?"
                   />
                 </label>
 
                 <label className="flex items-start gap-3 text-sm text-muted-foreground select-none cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="receive_updates"
-                    defaultChecked
-                    className="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/5 accent-violet"
-                  />
+                  <input type="checkbox" name="receive_updates" defaultChecked className="mt-0.5 h-4 w-4 rounded border-border accent-violet-600" />
                   Send me product updates and launch news.
                 </label>
 
                 {state === "error" && (
-                  <div className="flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                  <div className="flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
                     <AlertCircle className="h-4 w-4" />
                     {message || "Something went wrong."}
                   </div>
@@ -199,25 +200,15 @@ export function Waitlist() {
   );
 }
 
-function Field({
-  label,
-  name,
-  type = "text",
-  required,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
-}) {
+function Field({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) {
   return (
     <label className="block">
-      <span className="text-sm text-foreground/90 font-medium">{label}</span>
+      <span className="text-sm text-slate-800 font-medium">{label}</span>
       <input
         name={name}
         type={type}
         required={required}
-        className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
+        className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
       />
     </label>
   );
@@ -226,17 +217,15 @@ function Field({
 function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
   return (
     <label className="block">
-      <span className="text-sm text-foreground/90 font-medium">{label}</span>
+      <span className="text-sm text-slate-800 font-medium">{label}</span>
       <select
         name={name}
         defaultValue=""
-        className="mt-1.5 w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet/60 focus:bg-white/[0.05] transition"
+        className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
       >
-        <option value="" className="bg-background">Select…</option>
+        <option value="">Select…</option>
         {options.map((o) => (
-          <option key={o} value={o} className="bg-background">
-            {o}
-          </option>
+          <option key={o} value={o}>{o}</option>
         ))}
       </select>
     </label>

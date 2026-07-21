@@ -14,9 +14,17 @@ import {
   Sparkles,
   LineChart,
   Rocket,
-  Check,
-  X,
 } from "lucide-react";
+import {
+  SiGoogleads,
+  SiMeta,
+  SiTiktok,
+  SiPinterest,
+  SiReddit,
+  SiSnapchat,
+  SiX,
+} from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 
 export function SectionHeader({
   eyebrow,
@@ -29,10 +37,12 @@ export function SectionHeader({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center mb-14">
-      <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground">
+      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-xs text-muted-foreground shadow-sm">
         {eyebrow}
       </div>
-      <h2 className="mt-4 font-display text-4xl md:text-5xl font-semibold tracking-tight">{title}</h2>
+      <h2 className="mt-4 font-display text-4xl md:text-5xl font-semibold tracking-tight text-[color:var(--ink)]">
+        {title}
+      </h2>
       {desc && <p className="mt-4 text-muted-foreground text-lg">{desc}</p>}
     </div>
   );
@@ -59,41 +69,11 @@ export function Problem() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map((i) => (
             <div key={i.title} className="card-glass rounded-2xl p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-destructive/15 text-destructive">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
                 {i.icon}
               </div>
-              <div className="mt-4 font-display text-lg font-semibold">{i.title}</div>
+              <div className="mt-4 font-display text-lg font-semibold text-slate-900">{i.title}</div>
               <p className="mt-2 text-sm text-muted-foreground">{i.d}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* SOLUTION */
-export function Solution() {
-  return (
-    <section className="relative py-24">
-      <div className="mx-auto max-w-5xl px-6 text-center">
-        <SectionHeader
-          eyebrow="The Solution"
-          title={<>Forecast before you <span className="gradient-text">spend a dollar.</span></>}
-          desc="CROAS simulates your campaign across platforms, countries, and budgets — predicting ROAS, CPA, revenue and profit with AI trained on real ad performance data."
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            { i: <Brain />, t: "AI-first", d: "Trained on millions of campaign outcomes across platforms." },
-            { i: <LineChart />, t: "Forecasted", d: "Get expected CPC, CPM, CTR, CPA, ROAS and ROI up front." },
-            { i: <Rocket />, t: "Actionable", d: "Smart allocation recommendations you can launch with." },
-          ].map((f) => (
-            <div key={f.t} className="card-glass rounded-2xl p-6 text-left">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-primary">
-                {f.i}
-              </div>
-              <div className="mt-4 font-display text-lg font-semibold">{f.t}</div>
-              <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
             </div>
           ))}
         </div>
@@ -107,11 +87,11 @@ export function Features() {
   const features = [
     { i: <Calculator />, t: "AI Budget Calculator", d: "Enter goals and get a budget breakdown in seconds." },
     { i: <LineChart />, t: "Campaign Forecasting", d: "See projected performance before launch." },
-    { i: <TrendingDown className="rotate-180" />, t: "ROAS Prediction", d: "Know your return before you spend." },
+    { i: <Brain />, t: "ROAS Prediction", d: "Know your return before you spend." },
     { i: <Coins />, t: "ROI Calculator", d: "Profit-driven planning, not vanity metrics." },
     { i: <PieChart />, t: "Smart Budget Allocation", d: "Split spend across platforms optimally." },
     { i: <Globe2 />, t: "Country Targeting", d: "Regional CPC and CPM baked into every model." },
-    { i: <Coins />, t: "Currency Support", d: "Plan in your preferred currency." },
+    { i: <Wallet />, t: "Currency Support", d: "Plan in your preferred currency." },
     { i: <BarChart3 />, t: "Platform Comparison", d: "See which channels win before committing." },
     { i: <Target />, t: "Campaign Planner", d: "Multi-campaign, multi-platform, one plan." },
     { i: <Sparkles />, t: "AI Recommendations", d: "Get suggestions tuned to your goals and margin." },
@@ -126,10 +106,10 @@ export function Features() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {features.map((f) => (
             <div key={f.t} className="card-glass rounded-2xl p-6 group">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-cyan/20 text-cyan group-hover:scale-110 transition">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-blue-100 text-violet-700 group-hover:scale-105 transition">
                 {f.i}
               </div>
-              <div className="mt-4 font-display text-lg font-semibold">{f.t}</div>
+              <div className="mt-4 font-display text-lg font-semibold text-slate-900">{f.t}</div>
               <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
             </div>
           ))}
@@ -141,14 +121,14 @@ export function Features() {
 
 /* PLATFORMS */
 const platforms = [
-  { name: "Google", color: "from-blue-400 to-green-400" },
-  { name: "Meta", color: "from-blue-500 to-indigo-500" },
-  { name: "TikTok", color: "from-pink-500 to-cyan-400" },
-  { name: "LinkedIn", color: "from-blue-600 to-blue-400" },
-  { name: "Pinterest", color: "from-red-500 to-pink-400" },
-  { name: "Reddit", color: "from-orange-500 to-red-500" },
-  { name: "Snapchat", color: "from-yellow-300 to-yellow-500" },
-  { name: "X", color: "from-slate-200 to-slate-400" },
+  { name: "Google Ads", icon: <SiGoogleads />, color: "text-[#4285F4]" },
+  { name: "Meta", icon: <SiMeta />, color: "text-[#0866FF]" },
+  { name: "TikTok", icon: <SiTiktok />, color: "text-slate-900" },
+  { name: "LinkedIn", icon: <FaLinkedin />, color: "text-[#0A66C2]" },
+  { name: "Pinterest", icon: <SiPinterest />, color: "text-[#E60023]" },
+  { name: "Reddit", icon: <SiReddit />, color: "text-[#FF4500]" },
+  { name: "Snapchat", icon: <SiSnapchat />, color: "text-[#FFFC00]" },
+  { name: "X", icon: <SiX />, color: "text-slate-900" },
 ];
 
 export function Platforms() {
@@ -161,9 +141,18 @@ export function Platforms() {
         />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {platforms.map((p) => (
-            <div key={p.name} className="card-glass rounded-2xl p-6 flex flex-col items-center justify-center gap-3">
-              <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${p.color} shadow-lg`} />
-              <div className="font-display text-base font-medium">{p.name}</div>
+            <div
+              key={p.name}
+              className="card-glass rounded-2xl p-6 flex flex-col items-center justify-center gap-3"
+            >
+              <div
+                className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 border border-border ${p.color} text-2xl`}
+              >
+                {p.icon}
+              </div>
+              <div className="font-display text-base font-medium text-slate-900">
+                {p.name}
+              </div>
             </div>
           ))}
         </div>
@@ -189,61 +178,13 @@ export function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative">
           {steps.map((s) => (
             <div key={s.n} className="card-glass rounded-2xl p-8 relative">
-              <div className="font-display text-5xl font-semibold text-transparent bg-gradient-to-br from-primary to-cyan bg-clip-text">
+              <div className="font-display text-5xl font-semibold text-transparent bg-gradient-to-br from-violet-600 to-blue-600 bg-clip-text">
                 {s.n}
               </div>
-              <div className="mt-4 font-display text-xl font-semibold">{s.t}</div>
+              <div className="mt-4 font-display text-xl font-semibold text-slate-900">{s.t}</div>
               <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* WHY CROAS */
-export function WhyCroas() {
-  const rows = [
-    { l: "Manual spreadsheets", r: "AI-powered forecasting" },
-    { l: "Guesswork budgets", r: "Data-driven budgets" },
-    { l: "No forecasting", r: "Predictive ROAS & CPA" },
-    { l: "Static planning", r: "Dynamic recommendations" },
-    { l: "One-platform view", r: "Cross-platform comparison" },
-    { l: "React after spend", r: "Optimize before launch" },
-  ];
-  return (
-    <section id="roadmap" className="relative py-24">
-      <div className="mx-auto max-w-5xl px-6">
-        <SectionHeader
-          eyebrow="Why CROAS"
-          title={<>Traditional planning vs <span className="gradient-text">CROAS.</span></>}
-        />
-        <div className="card-glass overflow-hidden rounded-3xl">
-          <div className="grid grid-cols-2 divide-x divide-white/5">
-            <div className="p-6 bg-white/[0.01]">
-              <div className="text-xs uppercase tracking-wider text-muted-foreground mb-4">Traditional planning</div>
-              <ul className="space-y-3">
-                {rows.map((r) => (
-                  <li key={r.l} className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <X className="h-4 w-4 mt-0.5 text-destructive/80 shrink-0" />
-                    {r.l}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="p-6 bg-primary/[0.06]">
-              <div className="text-xs uppercase tracking-wider text-cyan mb-4">CROAS</div>
-              <ul className="space-y-3">
-                {rows.map((r) => (
-                  <li key={r.r} className="flex items-start gap-3 text-sm">
-                    <Check className="h-4 w-4 mt-0.5 text-cyan shrink-0" />
-                    {r.r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -279,11 +220,13 @@ export function Testimonials() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {items.map((t) => (
             <figure key={t.n} className="card-glass rounded-2xl p-6">
-              <blockquote className="text-sm text-foreground/90 leading-relaxed">"{t.q}"</blockquote>
+              <blockquote className="text-sm text-slate-700 leading-relaxed">
+                “{t.q}”
+              </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-cyan" />
+                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-violet-500 to-blue-500" />
                 <div>
-                  <div className="text-sm font-medium">{t.n}</div>
+                  <div className="text-sm font-medium text-slate-900">{t.n}</div>
                   <div className="text-xs text-muted-foreground">{t.r}</div>
                 </div>
               </figcaption>
