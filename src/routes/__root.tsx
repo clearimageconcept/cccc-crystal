@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "CROAS predicts ROAS, CPA, revenue and profit before you launch ad campaigns. Join the waitlist.",
       },
-      { name: "theme-color", content: "#0F172A" },
+      { name: "theme-color", content: "#ffffff" },
       { property: "og:site_name", content: "CROAS" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

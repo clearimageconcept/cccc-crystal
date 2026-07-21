@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LineChart as LineChartIcon } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 const links = [
   { href: "#features", label: "Features" },
@@ -23,16 +23,20 @@ export function Nav() {
     <header className="fixed top-0 inset-x-0 z-50">
       <div
         className={`transition-all duration-500 ${
-          scrolled ? "bg-background/70 backdrop-blur-xl border-b border-white/5" : "bg-transparent"
+          scrolled
+            ? "bg-background/80 backdrop-blur-xl border-b border-border"
+            : "bg-transparent"
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
           {/* Logo left */}
           <a href="#top" className="flex items-center gap-2.5 group">
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet to-cyan shadow-[0_8px_24px_-8px_var(--violet)]">
-              <LineChartIcon className="h-4 w-4 text-white" strokeWidth={2.5} />
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--gradient-primary)] shadow-[0_8px_24px_-8px_var(--primary)]">
+              <Sparkles className="h-4 w-4 text-white" strokeWidth={2.5} />
             </span>
-            <span className="font-display font-semibold tracking-tight text-lg">CROAS</span>
+            <span className="font-display font-semibold tracking-tight text-lg text-[color:var(--ink)]">
+              CROAS
+            </span>
           </a>
 
           {/* Center links */}
@@ -41,23 +45,22 @@ export function Nav() {
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition"
+                className="rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition"
               >
                 {l.label}
               </a>
             ))}
           </nav>
 
-          {/* Right CTA — white */}
           <div className="flex items-center gap-2">
             <a
               href="#waitlist"
-              className="hidden sm:inline-flex items-center rounded-full bg-white text-slate-900 px-5 py-2 text-sm font-medium hover:bg-white/90 transition shadow-[0_6px_20px_-8px_rgba(255,255,255,0.4)]"
+              className="hidden sm:inline-flex items-center rounded-full btn-ink px-5 py-2 text-sm font-medium"
             >
               Join Waitlist
             </a>
             <button
-              className="md:hidden rounded-lg p-2 hover:bg-white/5"
+              className="md:hidden rounded-lg p-2 hover:bg-accent"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
             >
@@ -78,7 +81,7 @@ export function Nav() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-white/5"
+                className="rounded-lg px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-accent"
               >
                 {l.label}
               </a>
@@ -86,7 +89,7 @@ export function Nav() {
             <a
               href="#waitlist"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex justify-center rounded-full bg-white text-slate-900 px-5 py-2.5 text-sm font-medium"
+              className="mt-2 inline-flex justify-center rounded-full btn-ink px-5 py-2.5 text-sm font-medium"
             >
               Join Waitlist
             </a>
