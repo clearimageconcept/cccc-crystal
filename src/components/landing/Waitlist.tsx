@@ -5,12 +5,12 @@ import {
   SiGoogleads,
   SiMeta,
   SiTiktok,
-  SiLinkedin,
   SiPinterest,
   SiReddit,
   SiSnapchat,
   SiX,
 } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { joinWaitlist } from "@/lib/waitlist.functions";
 import { SectionHeader } from "./Sections";
 
@@ -18,7 +18,7 @@ const platforms: { name: string; icon: React.ReactNode }[] = [
   { name: "Google Ads", icon: <SiGoogleads /> },
   { name: "Meta Ads", icon: <SiMeta /> },
   { name: "TikTok Ads", icon: <SiTiktok /> },
-  { name: "LinkedIn Ads", icon: <SiLinkedin /> },
+  { name: "LinkedIn Ads", icon: <FaLinkedin /> },
   { name: "Pinterest Ads", icon: <SiPinterest /> },
   { name: "Reddit Ads", icon: <SiReddit /> },
   { name: "Snapchat Ads", icon: <SiSnapchat /> },

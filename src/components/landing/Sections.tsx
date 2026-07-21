@@ -19,12 +19,12 @@ import {
   SiGoogleads,
   SiMeta,
   SiTiktok,
-  SiLinkedin,
   SiPinterest,
   SiReddit,
   SiSnapchat,
   SiX,
 } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 
 export function SectionHeader({
   eyebrow,
@@ -124,7 +124,7 @@ const platforms = [
   { name: "Google Ads", icon: <SiGoogleads />, color: "text-[#4285F4]" },
   { name: "Meta", icon: <SiMeta />, color: "text-[#0866FF]" },
   { name: "TikTok", icon: <SiTiktok />, color: "text-slate-900" },
-  { name: "LinkedIn", icon: <SiLinkedin />, color: "text-[#0A66C2]" },
+  { name: "LinkedIn", icon: <FaLinkedin />, color: "text-[#0A66C2]" },
   { name: "Pinterest", icon: <SiPinterest />, color: "text-[#E60023]" },
   { name: "Reddit", icon: <SiReddit />, color: "text-[#FF4500]" },
   { name: "Snapchat", icon: <SiSnapchat />, color: "text-[#FFFC00]" },

@@ -4,10 +4,10 @@ import {
   SiGoogleads,
   SiMeta,
   SiTiktok,
-  SiLinkedin,
   SiPinterest,
   SiReddit,
 } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { DashboardMock } from "./DashboardMock";
 import { PhoneMock } from "./PhoneMock";
 
@@ -155,7 +155,7 @@ export function Hero() {
             <PlatformBadge icon={<SiGoogleads />} name="Google Ads" />
             <PlatformBadge icon={<SiMeta />} name="Meta" />
             <PlatformBadge icon={<SiTiktok />} name="TikTok" />
-            <PlatformBadge icon={<SiLinkedin />} name="LinkedIn" />
+            <PlatformBadge icon={<FaLinkedin />} name="LinkedIn" />
             <PlatformBadge icon={<SiPinterest />} name="Pinterest" />
             <PlatformBadge icon={<SiReddit />} name="Reddit" />
           </div>
