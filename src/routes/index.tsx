@@ -12,13 +12,13 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "CROAS — Stop Guessing Your Ad Budget" },
+      { title: "CIROAS. Stop Guessing Your Ad Budget." },
       {
         name: "description",
         content:
-          "AI-powered ad budget forecasting. Predict ROAS, CPA, revenue and profit before launching campaigns on Google, Meta, TikTok, LinkedIn and more.",
+          "AI powered ad budget forecasting. Predict ROAS, CPA, revenue and profit before launching campaigns on Google, Meta, TikTok, LinkedIn and more.",
       },
-      { property: "og:title", content: "CROAS — AI Ad Budget Forecasting" },
+      { property: "og:title", content: "CIROAS. AI Ad Budget Forecasting." },
       {
         property: "og:description",
         content: "Know exactly how much to spend before launching your next campaign.",
@@ -26,10 +26,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "CROAS — Stop Guessing Your Ad Budget" },
+      { name: "twitter:title", content: "CIROAS. Stop Guessing Your Ad Budget." },
       {
         name: "twitter:description",
-        content: "AI-powered advertising budget forecasting for marketers, agencies and e-commerce brands.",
+        content: "AI powered advertising budget forecasting for marketers, agencies and e commerce brands.",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -39,10 +39,10 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "CROAS",
+          name: "CIROAS",
           applicationCategory: "BusinessApplication",
           description:
-            "AI-powered advertising budget forecasting platform. Predict ROAS, CPA, revenue and profit before launching ad campaigns.",
+            "AI powered advertising budget forecasting platform. Predict ROAS, CPA, revenue and profit before launching ad campaigns.",
           operatingSystem: "Web",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         }),
