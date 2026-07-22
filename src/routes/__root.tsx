@@ -77,16 +77,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CIROAS. AI Ad Budget Forecasting." },
+      { title: "CIROAS | Smarter Ads,  Better Returns | Predict Before Spend" },
       {
         name: "description",
         content:
-          "CIROAS predicts ROAS, CPA, revenue and profit before you launch ad campaigns. Join the waitlist.",
+          "Calculate Ads Budget & Predict ROAS, CPA, Revenue & Profit before launching campaigns on Google, Meta (FB, IG), TikTok, LinkedIn etc. AI powered recommendations",
       },
       { name: "theme-color", content: "#ffffff" },
       { property: "og:site_name", content: "CIROAS" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "CIROAS | Smarter Ads,  Better Returns | Predict Before Spend" },
+      { name: "twitter:title", content: "CIROAS | Smarter Ads,  Better Returns | Predict Before Spend" },
+      { property: "og:description", content: "Calculate Ads Budget & Predict ROAS, CPA, Revenue & Profit before launching campaigns on Google, Meta (FB, IG), TikTok, LinkedIn etc. AI powered recommendations" },
+      { name: "twitter:description", content: "Calculate Ads Budget & Predict ROAS, CPA, Revenue & Profit before launching campaigns on Google, Meta (FB, IG), TikTok, LinkedIn etc. AI powered recommendations" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/hRQoXIY1bLO0gHwURlpaf4pWGDD2/social-images/social-1784737127502-background.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/hRQoXIY1bLO0gHwURlpaf4pWGDD2/social-images/social-1784737127502-background.webp" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -99,7 +105,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,

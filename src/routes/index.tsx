@@ -12,24 +12,24 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "CIROAS. Stop Guessing Your Ad Budget." },
+      { title: "CIROAS | Smarter Ads,  Better Returns | Predict Before Spend" },
       {
         name: "description",
         content:
-          "AI powered ad budget forecasting. Predict ROAS, CPA, revenue and profit before launching campaigns on Google, Meta, TikTok, LinkedIn and more.",
+          "Calculate Ads Budget & Predict ROAS, CPA, Revenue & Profit before launching campaigns on Google, Meta (FB, IG), TikTok, LinkedIn etc. AI powered recommendations",
       },
-      { property: "og:title", content: "CIROAS. AI Ad Budget Forecasting." },
+      { property: "og:title", content: "CIROAS | Smarter Ads,  Better Returns | Predict Before Spend" },
       {
         property: "og:description",
-        content: "Know exactly how much to spend before launching your next campaign.",
+        content: "Calculate Ads Budget & Predict ROAS, CPA, Revenue & Profit before launching campaigns on Google, Meta (FB, IG), TikTok, LinkedIn etc. AI powered recommendations",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "CIROAS. Stop Guessing Your Ad Budget." },
+      { name: "twitter:title", content: "CIROAS | Smarter Ads,  Better Returns | Predict Before Spend" },
       {
         name: "twitter:description",
-        content: "AI powered advertising budget forecasting for marketers, agencies and e commerce brands.",
+        content: "Calculate Ads Budget & Predict ROAS, CPA, Revenue & Profit before launching campaigns on Google, Meta (FB, IG), TikTok, LinkedIn etc. AI powered recommendations",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
