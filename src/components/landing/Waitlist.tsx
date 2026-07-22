@@ -109,12 +109,13 @@ export function Waitlist() {
                 <label className="block">
                   <span className="flex items-center justify-between text-sm">
                     <span className="text-slate-800 font-medium">Email</span>
-                    <span className="text-[11px] text-muted-foreground">Work email preferred — personal welcome</span>
+                    <span className="text-[11px] text-muted-foreground">Work email preferred. Personal welcome.</span>
                   </span>
                   <input
                     name="email"
                     type="email"
                     required
+                    onFocus={() => trackFieldFocus("email", "waitlist")}
                     placeholder="you@company.com"
                     className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
                   />
@@ -142,7 +143,7 @@ export function Waitlist() {
                         <button
                           key={p.name}
                           type="button"
-                          onClick={() => togglePlatform(p.name)}
+                          onClick={() => { togglePlatform(p.name); trackCta(`platform:${p.name}`, "waitlist"); }}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                             active
                               ? "border-violet-300 bg-violet-50 text-violet-700 shadow-[0_4px_14px_-6px_rgba(139,92,246,0.45)]"
@@ -162,6 +163,7 @@ export function Waitlist() {
                   <textarea
                     name="biggest_challenge"
                     rows={3}
+                    onFocus={() => trackFieldFocus("biggest_challenge", "waitlist")}
                     className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
                     placeholder="What's holding your ad performance back?"
                   />
@@ -214,6 +216,7 @@ function Field({ label, name, type = "text", required }: { label: string; name: 
         name={name}
         type={type}
         required={required}
+        onFocus={() => trackFieldFocus(name, "waitlist")}
         className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
       />
     </label>
@@ -227,6 +230,7 @@ function Select({ label, name, options }: { label: string; name: string; options
       <select
         name={name}
         defaultValue=""
+        onFocus={() => trackFieldFocus(name, "waitlist")}
         className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
       >
         <option value="">Select…</option>
