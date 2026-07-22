@@ -13,6 +13,7 @@ import {
 import { FaLinkedin } from "react-icons/fa";
 import { joinWaitlist } from "@/lib/waitlist.functions";
 import { SectionHeader } from "./Sections";
+import { trackFieldFocus, trackWaitlistSubmit, trackCta } from "@/lib/analytics";
 
 const platforms: { name: string; icon: React.ReactNode }[] = [
   { name: "Google Ads", icon: <SiGoogleads /> },
@@ -24,8 +25,8 @@ const platforms: { name: string; icon: React.ReactNode }[] = [
   { name: "Snapchat Ads", icon: <SiSnapchat /> },
   { name: "X (Twitter)", icon: <SiX /> },
 ];
-const businessTypes = ["Agency", "E-commerce", "SaaS", "Small business", "Startup", "Freelancer", "Individual", "Other"];
-const budgets = ["<$1k / mo", "$1k – $5k", "$5k – $20k", "$20k – $100k", "$100k+"];
+const businessTypes = ["Agency", "E commerce", "SaaS", "Small business", "Startup", "Freelancer", "Individual", "Other"];
+const budgets = ["Under $1k / mo", "$1k to $5k", "$5k to $20k", "$20k to $100k", "$100k+"];
 
 export function Waitlist() {
   const submit = useServerFn(joinWaitlist);
@@ -43,6 +44,7 @@ export function Waitlist() {
     e.preventDefault();
     setState("loading");
     setMessage("");
+    trackWaitlistSubmit("attempt", { platforms: selectedPlatforms.length });
     const fd = new FormData(e.currentTarget);
     const data = {
       first_name: String(fd.get("first_name") ?? ""),
@@ -60,14 +62,18 @@ export function Waitlist() {
 
     try {
       const res = await submit({ data });
-      if (res.ok) setState("success");
-      else {
+      if (res.ok) {
+        setState("success");
+        trackWaitlistSubmit("success", { platforms: selectedPlatforms.length });
+      } else {
         setState("error");
         setMessage(res.message);
+        trackWaitlistSubmit("error", { code: res.code });
       }
     } catch (err) {
       setState("error");
       setMessage(err instanceof Error ? err.message : "Something went wrong.");
+      trackWaitlistSubmit("error", { code: "exception" });
     }
   }
 
@@ -77,7 +83,7 @@ export function Waitlist() {
         <SectionHeader
           eyebrow="Join the waitlist"
           title={<>Be first to <span className="gradient-text">forecast smarter.</span></>}
-          desc="Join 2,000+ marketers waiting for launch. Early-access members get priority onboarding and founding-member pricing."
+          desc="Join 2,000+ marketers waiting for launch. Early access members get priority onboarding and founding member pricing."
         />
 
         <div className="relative">
@@ -90,7 +96,7 @@ export function Waitlist() {
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-slate-900">You're on the list.</h3>
                 <p className="mt-2 text-muted-foreground max-w-md">
-                  We'll email you before public launch. Watch your inbox — early access spots go out in waves.
+                  We'll email you before public launch. Watch your inbox. Early access spots go out in waves.
                 </p>
               </div>
             ) : (
@@ -103,12 +109,13 @@ export function Waitlist() {
                 <label className="block">
                   <span className="flex items-center justify-between text-sm">
                     <span className="text-slate-800 font-medium">Email</span>
-                    <span className="text-[11px] text-muted-foreground">Work email preferred — personal welcome</span>
+                    <span className="text-[11px] text-muted-foreground">Work email preferred. Personal welcome.</span>
                   </span>
                   <input
                     name="email"
                     type="email"
                     required
+                    onFocus={() => trackFieldFocus("email", "waitlist")}
                     placeholder="you@company.com"
                     className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
                   />
@@ -136,7 +143,7 @@ export function Waitlist() {
                         <button
                           key={p.name}
                           type="button"
-                          onClick={() => togglePlatform(p.name)}
+                          onClick={() => { togglePlatform(p.name); trackCta(`platform:${p.name}`, "waitlist"); }}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                             active
                               ? "border-violet-300 bg-violet-50 text-violet-700 shadow-[0_4px_14px_-6px_rgba(139,92,246,0.45)]"
@@ -156,6 +163,7 @@ export function Waitlist() {
                   <textarea
                     name="biggest_challenge"
                     rows={3}
+                    onFocus={() => trackFieldFocus("biggest_challenge", "waitlist")}
                     className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
                     placeholder="What's holding your ad performance back?"
                   />
@@ -208,6 +216,7 @@ function Field({ label, name, type = "text", required }: { label: string; name: 
         name={name}
         type={type}
         required={required}
+        onFocus={() => trackFieldFocus(name, "waitlist")}
         className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
       />
     </label>
@@ -221,6 +230,7 @@ function Select({ label, name, options }: { label: string; name: string; options
       <select
         name={name}
         defaultValue=""
+        onFocus={() => trackFieldFocus(name, "waitlist")}
         className="mt-1.5 w-full rounded-xl bg-white border border-border px-4 py-3 text-sm text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 transition"
       >
         <option value="">Select…</option>

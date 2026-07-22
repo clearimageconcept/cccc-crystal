@@ -10,6 +10,10 @@ import {
 import { FaLinkedin } from "react-icons/fa";
 import { DashboardMock } from "./DashboardMock";
 import { PhoneMock } from "./PhoneMock";
+import { AdPlatformsPreview } from "./AdPlatformsPreview";
+import teamImg from "@/assets/marketing-team.jpg";
+import socialImg from "@/assets/ciroas-social.png.asset.json";
+import { trackCta } from "@/lib/analytics";
 
 export function Hero() {
   return (
@@ -39,7 +43,7 @@ export function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600" />
           </span>
-          Early access open — 2,000+ marketers waiting
+          Early access open • 2,000+ marketers waiting
         </motion.div>
 
         <motion.h1
@@ -61,7 +65,7 @@ export function Hero() {
           className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground"
         >
           Know exactly how much to spend before launching your next campaign.
-          AI-powered forecasting for ROAS, CPA, revenue and profit — with
+          AI powered forecasting for ROAS, CPA, revenue and profit, with
           confidence, on every platform.
         </motion.p>
 
@@ -73,6 +77,7 @@ export function Hero() {
         >
           <a
             href="#waitlist"
+            onClick={() => trackCta("join_waitlist", "hero_primary")}
             className="btn-primary group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium"
           >
             Join the Waitlist
@@ -80,6 +85,7 @@ export function Hero() {
           </a>
           <a
             href="#how"
+            onClick={() => trackCta("see_how", "hero_secondary")}
             className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-6 py-3.5 text-sm text-foreground hover:bg-accent transition"
           >
             See how it works
@@ -102,7 +108,7 @@ export function Hero() {
               <div className="mx-auto mt-1 h-1.5 w-[40%] rounded-full bg-slate-200" />
             </motion.div>
 
-            {/* Floating cards */}
+            {/* Floating stat cards */}
             <motion.div
               initial={{ opacity: 0, x: -30, y: -10 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
@@ -112,11 +118,12 @@ export function Hero() {
               <StatCard label="Predicted ROAS" value="4.2x" sub="+18% accuracy" accent="violet" />
             </motion.div>
 
+            {/* Est. CPC moved to bottom-left so phone (bottom-right) can't cover it */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: -30, y: 20 }}
+              animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 0.7, delay: 1.1 }}
-              className="absolute top-1/3 -right-4 md:-right-10 z-20 animate-float-slow"
+              className="absolute -bottom-10 -left-4 md:-left-14 z-30 animate-float-slow"
             >
               <StatCard label="Est. CPC" value="$1.24" sub="Optimal" accent="cyan" />
             </motion.div>
@@ -125,12 +132,12 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 1.3 }}
-              className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-20 animate-float"
+              className="absolute top-1/3 -right-4 md:-right-10 z-20 animate-float"
             >
               <StatCard label="Target ROI" value="340%" progress={78} accent="primary" />
             </motion.div>
 
-            {/* Phone overlap */}
+            {/* Phone overlap on the right */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
@@ -141,12 +148,68 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <div className="mt-12 md:hidden flex justify-center">
+          <div className="mt-16 md:hidden flex justify-center">
             <PhoneMock />
           </div>
         </div>
 
-        {/* Trust bar with real logos */}
+        {/* Ad platforms dashboard representation (Meta, Google, TikTok, LinkedIn, Snapchat) */}
+        <div className="mt-32">
+          <AdPlatformsPreview />
+        </div>
+
+        {/* CIROAS product snapshot (uploaded social image) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mt-16"
+        >
+          <div className="relative mx-auto max-w-5xl rounded-3xl border border-slate-200 bg-white p-3 shadow-[0_40px_100px_-40px_rgba(139,92,246,0.35)]">
+            <img
+              src={socialImg.url}
+              alt="CIROAS advertising decision platform overview"
+              className="w-full rounded-2xl"
+              loading="lazy"
+            />
+          </div>
+        </motion.div>
+
+        {/* Real marketing team photo (human touch) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mt-16 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-8 items-center text-left"
+        >
+          <div className="relative overflow-hidden rounded-3xl border border-slate-200 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.25)]">
+            <img
+              src={teamImg}
+              alt="Marketing team reviewing ad performance dashboards"
+              width={1280}
+              height={896}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <div className="text-xs uppercase tracking-[0.25em] text-violet-600 font-semibold">
+              Built for real teams
+            </div>
+            <h3 className="mt-3 font-display text-3xl md:text-4xl font-semibold text-slate-900 leading-tight">
+              For marketers, agencies and founders who spend every dollar with intent.
+            </h3>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              CIROAS gives your team the numbers you wish you had before pressing
+              publish. Predict revenue, compare platforms and align spend with the
+              outcomes your leadership actually asks about.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Trust bar */}
         <div className="mt-28">
           <div className="text-[10px] uppercase tracking-[0.25em] text-slate-400 text-center mb-6">
             Forecasts across every major ad platform

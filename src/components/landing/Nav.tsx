@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
+import logo from "@/assets/ciroas-logo.png.asset.json";
+import { trackCta } from "@/lib/analytics";
 
 const links = [
   { href: "#features", label: "Features" },
   { href: "#how", label: "How it Works" },
-  { href: "#roadmap", label: "Why CROAS" },
+  { href: "#roadmap", label: "Why CIROAS" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -29,22 +30,19 @@ export function Nav() {
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-          {/* Logo left */}
-          <a href="#top" className="flex items-center gap-2.5 group">
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--gradient-primary)] shadow-[0_8px_24px_-8px_var(--primary)]">
-              <Sparkles className="h-4 w-4 text-white" strokeWidth={2.5} />
-            </span>
+          <a href="#top" className="flex items-center gap-2.5 group" onClick={() => trackCta("logo", "nav")}>
+            <img src={logo.url} alt="CIROAS logo" className="h-9 w-9 rounded-xl" width={36} height={36} />
             <span className="font-display font-semibold tracking-tight text-lg text-[color:var(--ink)]">
-              CROAS
+              CIROAS
             </span>
           </a>
 
-          {/* Center links */}
           <nav className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
+                onClick={() => trackCta(l.label, "nav")}
                 className="rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition"
               >
                 {l.label}
@@ -55,7 +53,8 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <a
               href="#waitlist"
-              className="hidden sm:inline-flex items-center rounded-full btn-ink px-5 py-2 text-sm font-medium"
+              onClick={() => trackCta("join_waitlist", "nav")}
+              className="hidden sm:inline-flex items-center rounded-full bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-md hover:border-violet-300 px-5 py-2 text-sm font-medium transition"
             >
               Join Waitlist
             </a>
@@ -80,7 +79,7 @@ export function Nav() {
               <a
                 key={l.href}
                 href={l.href}
-                onClick={() => setOpen(false)}
+                onClick={() => { setOpen(false); trackCta(l.label, "nav_mobile"); }}
                 className="rounded-lg px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-accent"
               >
                 {l.label}
@@ -88,8 +87,8 @@ export function Nav() {
             ))}
             <a
               href="#waitlist"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex justify-center rounded-full btn-ink px-5 py-2.5 text-sm font-medium"
+              onClick={() => { setOpen(false); trackCta("join_waitlist", "nav_mobile"); }}
+              className="mt-2 inline-flex justify-center rounded-full bg-white text-slate-900 border border-slate-200 px-5 py-2.5 text-sm font-medium"
             >
               Join Waitlist
             </a>

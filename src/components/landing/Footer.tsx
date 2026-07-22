@@ -1,4 +1,6 @@
-import { Sparkles, Linkedin, Twitter, Mail } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
+import logo from "@/assets/ciroas-logo.png.asset.json";
+import { trackCta } from "@/lib/analytics";
 
 export function Footer() {
   return (
@@ -7,31 +9,35 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2">
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-blue-600">
-                <Sparkles className="h-4 w-4 text-white" />
-              </span>
-              <span className="font-display font-semibold text-lg text-slate-900">CROAS</span>
+              <img src={logo.url} alt="CIROAS logo" className="h-8 w-8 rounded-lg" width={32} height={32} />
+              <span className="font-display font-semibold text-lg text-slate-900">CIROAS</span>
             </div>
             <p className="mt-3 text-sm text-muted-foreground max-w-sm">
-              AI-powered advertising budget forecasting. Know before you spend.
+              CIROAS. The Advertising Decision Platform for you to know before
+              you spend. Make smarter advertising decisions before you spend.
             </p>
             <div className="mt-4 flex items-center gap-2">
-              <a href="#" aria-label="LinkedIn" className="rounded-lg border border-border bg-white p-2 text-slate-600 hover:text-violet-600 hover:border-violet-200 transition">
+              <a href="https://www.linkedin.com/company/ciroas" target="_blank" rel="noreferrer" aria-label="LinkedIn" onClick={() => trackCta("linkedin", "footer")} className="rounded-lg border border-border bg-white p-2 text-slate-600 hover:text-violet-600 hover:border-violet-200 transition">
                 <Linkedin className="h-4 w-4" />
               </a>
-              <a href="#" aria-label="X" className="rounded-lg border border-border bg-white p-2 text-slate-600 hover:text-violet-600 hover:border-violet-200 transition">
-                <Twitter className="h-4 w-4" />
-              </a>
-              <a href="mailto:hello@croas.app" aria-label="Email" className="rounded-lg border border-border bg-white p-2 text-slate-600 hover:text-violet-600 hover:border-violet-200 transition">
+              <a href="mailto:hello@ciroas.com" aria-label="Email" onClick={() => trackCta("email", "footer")} className="rounded-lg border border-border bg-white p-2 text-slate-600 hover:text-violet-600 hover:border-violet-200 transition">
                 <Mail className="h-4 w-4" />
               </a>
             </div>
           </div>
-          <FooterCol title="Product" links={[["Features", "#features"], ["How it Works", "#how"], ["Why CROAS", "#roadmap"], ["FAQ", "#faq"]]} />
-          <FooterCol title="Company" links={[["About", "#"], ["Privacy", "#"], ["Terms", "#"], ["Contact", "mailto:hello@croas.app"]]} />
+          <FooterCol title="Product" links={[["Features", "/#features"], ["How it Works", "/#how"], ["Why CIROAS", "/#roadmap"], ["FAQ", "/#faq"]]} />
+          <FooterCol
+            title="Company"
+            links={[
+              ["About", "/about"],
+              ["Privacy Policy", "/privacy"],
+              ["Terms of Service", "/terms"],
+              ["Contact", "/contact"],
+            ]}
+          />
         </div>
         <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
-          <div>© {new Date().getFullYear()} CROAS. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} CIROAS. All rights reserved.</div>
           <div>Clearimage Return On Ad Spend</div>
         </div>
       </div>
@@ -46,7 +52,7 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
       <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
         {links.map(([label, href]) => (
           <li key={label}>
-            <a href={href} className="hover:text-foreground transition">{label}</a>
+            <a href={href} onClick={() => trackCta(label, "footer")} className="hover:text-foreground transition">{label}</a>
           </li>
         ))}
       </ul>

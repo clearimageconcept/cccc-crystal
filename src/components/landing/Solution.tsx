@@ -8,22 +8,22 @@ const bullets = [
   },
   {
     i: <Network className="h-5 w-5" />,
-    t: "Cross-platform intelligence",
+    t: "Cross platform intelligence",
     d: "Our AI tells you exactly how to split budget between Meta, Google and TikTok for maximum return.",
   },
   {
     i: <BarChart3 className="h-5 w-5" />,
     t: "Dynamic adjustments",
-    d: "Forecasts adapt in real-time to market conditions, seasonality and competitor spend.",
+    d: "Forecasts adapt in real time to market conditions, seasonality and competitor spend.",
   },
 ];
 
 const transform: [string, string][] = [
-  ["Guesswork", "Data-driven certainty"],
-  ["Manual spreadsheets", "AI-powered models"],
+  ["Guesswork", "Data driven certainty"],
+  ["Manual spreadsheets", "AI powered models"],
   ["Spend to learn", "Learn before you spend"],
-  ["Platform silos", "Unified cross-platform strategy"],
-  ["Gut-feeling allocation", "Mathematical optimization"],
+  ["Platform silos", "Unified cross platform strategy"],
+  ["Gut feeling allocation", "Mathematical optimization"],
 ];
 
 export function Solution() {
@@ -38,7 +38,7 @@ export function Solution() {
               <span className="gradient-text">Don't wait for it.</span>
             </h2>
             <p className="mt-5 text-muted-foreground text-lg leading-relaxed max-w-lg">
-              CROAS flips the model. Instead of spending to learn, you learn
+              CIROAS flips the model. Instead of spending to learn, you learn
               before you spend. Our predictive AI analyzes billions of ad
               impressions to forecast your exact metrics before you launch.
             </p>

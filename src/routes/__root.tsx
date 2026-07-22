@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CROAS — AI Ad Budget Forecasting" },
+      { title: "CIROAS. AI Ad Budget Forecasting." },
       {
         name: "description",
         content:
-          "CROAS predicts ROAS, CPA, revenue and profit before you launch ad campaigns. Join the waitlist.",
+          "CIROAS predicts ROAS, CPA, revenue and profit before you launch ad campaigns. Join the waitlist.",
       },
       { name: "theme-color", content: "#ffffff" },
-      { property: "og:site_name", content: "CROAS" },
+      { property: "og:site_name", content: "CIROAS" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
