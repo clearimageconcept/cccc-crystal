@@ -6,7 +6,7 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () => ({
     meta: [
-      { title: "About CIROAS — The Advertising Decision Platform" },
+      { title: "About CIROAS. The Advertising Decision Platform" },
       { name: "description", content: "Learn about CIROAS (Clearimage Return on Ad Spend), our mission, vision and the story behind an AI powered advertising decision platform." },
       { property: "og:title", content: "About CIROAS" },
       { property: "og:description", content: "The mission, vision and founder story behind CIROAS." },

@@ -6,7 +6,7 @@ export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
   head: () => ({
     meta: [
-      { title: "Privacy Policy — CIROAS" },
+      { title: "Privacy Policy. CIROAS" },
       { name: "description", content: "How CIROAS collects, uses and protects your personal information as part of the waitlist and early access program." },
       { property: "og:title", content: "CIROAS Privacy Policy" },
       { property: "og:description", content: "How we handle your data at CIROAS." },

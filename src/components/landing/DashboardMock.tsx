@@ -253,7 +253,7 @@ export function DashboardMock() {
             </div>
             <div className="mt-2 text-sm text-slate-800 leading-snug">
               Shift <span className="font-semibold text-violet-700">18%</span> of
-              Meta budget to Google Search — projected{" "}
+              Meta budget to Google Search. Projected{" "}
               <span className="font-semibold text-emerald-600">
                 +$8.4k revenue
               </span>{" "}

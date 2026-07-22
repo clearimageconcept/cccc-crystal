@@ -96,7 +96,7 @@ export function Waitlist() {
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-slate-900">You're on the list.</h3>
                 <p className="mt-2 text-muted-foreground max-w-md">
-                  We'll email you before public launch. Watch your inbox — early access spots go out in waves.
+                  We'll email you before public launch. Watch your inbox. Early access spots go out in waves.
                 </p>
               </div>
             ) : (

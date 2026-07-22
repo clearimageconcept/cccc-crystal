@@ -6,7 +6,7 @@ export const Route = createFileRoute("/terms")({
   component: TermsPage,
   head: () => ({
     meta: [
-      { title: "Terms of Service — CIROAS" },
+      { title: "Terms of Service. CIROAS" },
       { name: "description", content: "The terms governing the CIROAS waitlist, beta access and use of the CIROAS advertising decision platform." },
       { property: "og:title", content: "CIROAS Terms of Service" },
       { property: "og:description", content: "Waitlist and beta access terms for CIROAS." },
