@@ -13,6 +13,7 @@ import {
 import { FaLinkedin } from "react-icons/fa";
 import { joinWaitlist } from "@/lib/waitlist.functions";
 import { SectionHeader } from "./Sections";
+import { trackFieldFocus, trackWaitlistSubmit, trackCta } from "@/lib/analytics";
 
 const platforms: { name: string; icon: React.ReactNode }[] = [
   { name: "Google Ads", icon: <SiGoogleads /> },
@@ -24,8 +25,8 @@ const platforms: { name: string; icon: React.ReactNode }[] = [
   { name: "Snapchat Ads", icon: <SiSnapchat /> },
   { name: "X (Twitter)", icon: <SiX /> },
 ];
-const businessTypes = ["Agency", "E-commerce", "SaaS", "Small business", "Startup", "Freelancer", "Individual", "Other"];
-const budgets = ["<$1k / mo", "$1k – $5k", "$5k – $20k", "$20k – $100k", "$100k+"];
+const businessTypes = ["Agency", "E commerce", "SaaS", "Small business", "Startup", "Freelancer", "Individual", "Other"];
+const budgets = ["Under $1k / mo", "$1k to $5k", "$5k to $20k", "$20k to $100k", "$100k+"];
 
 export function Waitlist() {
   const submit = useServerFn(joinWaitlist);
@@ -43,6 +44,7 @@ export function Waitlist() {
     e.preventDefault();
     setState("loading");
     setMessage("");
+    trackWaitlistSubmit("attempt", { platforms: selectedPlatforms.length });
     const fd = new FormData(e.currentTarget);
     const data = {
       first_name: String(fd.get("first_name") ?? ""),
@@ -60,14 +62,18 @@ export function Waitlist() {
 
     try {
       const res = await submit({ data });
-      if (res.ok) setState("success");
-      else {
+      if (res.ok) {
+        setState("success");
+        trackWaitlistSubmit("success", { platforms: selectedPlatforms.length });
+      } else {
         setState("error");
         setMessage(res.message);
+        trackWaitlistSubmit("error", { code: res.code });
       }
     } catch (err) {
       setState("error");
       setMessage(err instanceof Error ? err.message : "Something went wrong.");
+      trackWaitlistSubmit("error", { code: "exception" });
     }
   }
 
@@ -77,7 +83,7 @@ export function Waitlist() {
         <SectionHeader
           eyebrow="Join the waitlist"
           title={<>Be first to <span className="gradient-text">forecast smarter.</span></>}
-          desc="Join 2,000+ marketers waiting for launch. Early-access members get priority onboarding and founding-member pricing."
+          desc="Join 2,000+ marketers waiting for launch. Early access members get priority onboarding and founding member pricing."
         />
 
         <div className="relative">
