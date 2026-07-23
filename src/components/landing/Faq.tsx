@@ -2,12 +2,23 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { SectionHeader } from "./Sections";
 
 const faqs = [
+  {
+    q: "What is CIROAS?",
+    a: "CIROAS is the Advertising Decision Platform. It's a data driven tool that predicts ROAS, CPA, revenue and profit for a campaign before you launch it, across Google, Meta, TikTok, LinkedIn, Snapchat and more, so you can plan spend with real numbers instead of guessing.",
+  },
   { q: "When will CIROAS launch?", a: "We're rolling out early access in waves. Join the waitlist to secure your spot. Early users get priority onboarding and lifetime perks." },
-  { q: "How accurate are the forecasts?", a: "CIROAS models are trained on real campaign performance across platforms and continuously calibrated. Most users see forecasts within ±10% of actual results." },
-  { q: "Which platforms do you support?", a: "Google Ads, Meta, TikTok, LinkedIn, Pinterest, Reddit, Snapchat and X. More coming based on user demand." },
-  { q: "Do I need to connect my ad accounts?", a: "No. CIROAS forecasts from your inputs: goal, country, budget, platform. Optional integrations will come post launch for auto tracking." },
-  { q: "Is CIROAS for agencies or in-house teams?", a: "Both. Freelancers, agencies, startups and e commerce teams all use CIROAS to plan smarter. Multi client workspaces are on the roadmap." },
-  { q: "How much will it cost?", a: "Waitlist users get an exclusive early access price. Public pricing will be announced closer to launch." },
+  {
+    q: "How accurate are the predictions?",
+    a: "CIROAS is not guesswork. Predictions are generated from real campaign data across platforms and continuously recalibrated. Our current models deliver 50 to 69% directional accuracy on planned ROAS, CPA and revenue in early tester accounts, and accuracy keeps improving as the dataset grows.",
+  },
+  {
+    q: "What does Early Tester mean and how do I become one?",
+    a: "Early Testers get private beta access to CIROAS before public launch, direct input into features, and lifetime founding member pricing. To become one, tick 'Request to be an Early Tester' when you join the waitlist. We invite in waves based on business type and platform mix.",
+  },
+  { q: "What platforms does CIROAS support?", a: "Google Ads, Meta, TikTok, LinkedIn, Pinterest, Reddit, Snapchat and X. More coming based on user demand." },
+  { q: "Do I need to connect my ad accounts?", a: "No. CIROAS predicts from your inputs: goal, country, budget, platform. Optional integrations will come post launch for auto tracking." },
+  { q: "Is CIROAS for agencies or in-house teams? (Who is it for?)", a: "Both. Freelancers, agencies, startups and e-commerce teams all use CIROAS to plan smarter. Multi client workspaces are on the roadmap." },
+  { q: "How much will it cost? (Is it free?)", a: "Waitlist users will get a generous free tier at launch and an exclusive early access price on paid plans. Public pricing will be announced closer to launch." },
 ];
 
 export function Faq() {
