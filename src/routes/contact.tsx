@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/landing/Nav";
 import { Footer } from "@/components/landing/Footer";
+import { BackNav } from "@/components/landing/BackNav";
 import { Mail, Linkedin } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
@@ -23,6 +24,7 @@ function ContactPage() {
     <div className="min-h-screen bg-background">
       <Nav />
       <main className="pt-32 pb-24">
+        <BackNav />
         <div className="mx-auto max-w-3xl px-6">
           <h1 className="font-display text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">Contact</h1>
           <p className="mt-4 text-muted-foreground text-lg">

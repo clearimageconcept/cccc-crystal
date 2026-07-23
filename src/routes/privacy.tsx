@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/landing/Nav";
 import { Footer } from "@/components/landing/Footer";
+import { BackNav } from "@/components/landing/BackNav";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
@@ -22,6 +23,7 @@ function PrivacyPage() {
     <div className="min-h-screen bg-background">
       <Nav />
       <main className="pt-32 pb-24">
+        <BackNav />
         <article className="mx-auto max-w-3xl px-6">
           <h1 className="font-display text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">Privacy Policy</h1>
           <p className="mt-2 text-xs uppercase tracking-widest text-slate-400">Last updated: July 2026</p>

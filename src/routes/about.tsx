@@ -23,6 +23,7 @@ function AboutPage() {
     <div className="min-h-screen bg-background">
       <Nav />
       <main className="pt-32 pb-24">
+        <BackNav />
         <article className="mx-auto max-w-3xl px-6 prose prose-slate">
           <h1 className="font-display text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">About CIROAS</h1>
           <p className="mt-4 text-muted-foreground text-lg">
