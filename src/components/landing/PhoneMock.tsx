@@ -4,8 +4,7 @@ import phoneShot from "@/assets/ciroas-phone.png.asset.json";
 
 /**
  * Alternating phone mockup: switches between iPhone (notch, rounded)
- * and Android (punch hole camera, slightly squarer) every 5 seconds.
- * The screen content is the uploaded CIROAS mobile UI in both cases.
+ * and Android (punch hole camera, slightly squarer) every 10 seconds.
  */
 export function PhoneMock() {
   const [mode, setMode] = useState<"ios" | "android">("ios");
@@ -13,7 +12,7 @@ export function PhoneMock() {
   useEffect(() => {
     const id = setInterval(() => {
       setMode((m) => (m === "ios" ? "android" : "ios"));
-    }, 5000);
+    }, 10000);
     return () => clearInterval(id);
   }, []);
 

@@ -12,7 +12,7 @@ import { DashboardMock } from "./DashboardMock";
 import { PhoneMock } from "./PhoneMock";
 import { AdPlatformsPreview } from "./AdPlatformsPreview";
 import teamImg from "@/assets/marketing-team.jpg";
-import socialImg from "@/assets/ciroas-social.png.asset.json";
+import brandMark from "@/assets/ciroas-logo.png.asset.json";
 import { trackCta } from "@/lib/analytics";
 
 export function Hero() {
@@ -65,7 +65,7 @@ export function Hero() {
           className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground"
         >
           Know exactly how much to spend before launching your next campaign.
-          AI powered forecasting for ROAS, CPA, revenue and profit, with
+          AI powered predictions for ROAS, CPA, revenue and profit, with
           confidence, on every platform.
         </motion.p>
 
@@ -108,22 +108,21 @@ export function Hero() {
               <div className="mx-auto mt-1 h-1.5 w-[40%] rounded-full bg-slate-200" />
             </motion.div>
 
-            {/* Floating stat cards */}
+            {/* Floating stat cards - phone no longer overlaps any of these */}
             <motion.div
               initial={{ opacity: 0, x: -30, y: -10 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 0.7, delay: 0.9 }}
-              className="absolute -top-6 -left-4 md:-left-10 z-20 animate-float"
+              className="hidden sm:block absolute -top-6 -left-4 md:-left-10 z-20 animate-float"
             >
               <StatCard label="Predicted ROAS" value="4.2x" sub="+18% accuracy" accent="violet" />
             </motion.div>
 
-            {/* Est. CPC moved to bottom-left so phone (bottom-right) can't cover it */}
             <motion.div
               initial={{ opacity: 0, x: -30, y: 20 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 0.7, delay: 1.1 }}
-              className="absolute -bottom-10 -left-4 md:-left-14 z-30 animate-float-slow"
+              className="hidden sm:block absolute -bottom-10 -left-4 md:-left-14 z-30 animate-float-slow"
             >
               <StatCard label="Est. CPC" value="$1.24" sub="Optimal" accent="cyan" />
             </motion.div>
@@ -132,47 +131,72 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 1.3 }}
-              className="absolute top-1/3 -right-4 md:-right-10 z-20 animate-float"
+              className="hidden sm:block absolute top-1/3 -right-4 md:-right-10 z-20 animate-float"
             >
               <StatCard label="Target ROI" value="340%" progress={78} accent="primary" />
             </motion.div>
-
-            {/* Phone overlap on the right */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, delay: 0.6 }}
-              className="hidden md:block absolute -bottom-16 -right-10 lg:-right-20 z-30"
-            >
-              <PhoneMock />
-            </motion.div>
           </div>
 
-          <div className="mt-16 md:hidden flex justify-center">
-            <PhoneMock />
+          {/* Separate phone showcase row so it never overlaps the laptop or stat cards */}
+          <div className="mt-20 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8 md:gap-12">
+            <div className="hidden md:block text-right">
+              <div className="text-xs uppercase tracking-[0.25em] text-violet-600 font-semibold">
+                On the go
+              </div>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-slate-900 leading-tight">
+                Same intelligence, in your pocket.
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground max-w-xs ml-auto">
+                Track live ROAS, spend and attributable revenue from anywhere.
+                Rotates between iOS and Android to reflect real device parity.
+              </p>
+            </div>
+            <div className="justify-self-center">
+              <PhoneMock />
+            </div>
+            <div className="hidden md:block">
+              <div className="text-xs uppercase tracking-[0.25em] text-blue-600 font-semibold">
+                Always in sync
+              </div>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-slate-900 leading-tight">
+                Decide from anywhere.
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground max-w-xs">
+                Push updated budget allocations to your team the moment a
+                prediction shifts. Never wait for a laptop again.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Ad platforms dashboard representation (Meta, Google, TikTok, LinkedIn, Snapchat) */}
+        {/* Per-platform snapshot cards */}
         <div className="mt-32">
           <AdPlatformsPreview />
         </div>
 
-        {/* CIROAS product snapshot (uploaded social image) */}
+        {/* CIROAS product snapshot using the brand mark */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mt-16"
+          className="mt-24"
         >
-          <div className="relative mx-auto max-w-5xl rounded-3xl border border-slate-200 bg-white p-3 shadow-[0_40px_100px_-40px_rgba(139,92,246,0.35)]">
+          <div className="relative mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-gradient-to-br from-violet-50 via-white to-blue-50 p-10 md:p-14 text-center shadow-[0_40px_100px_-40px_rgba(139,92,246,0.35)]">
             <img
-              src={socialImg.url}
-              alt="CIROAS advertising decision platform overview"
-              className="w-full rounded-2xl"
-              loading="lazy"
+              src={brandMark.url}
+              alt="CIROAS brand mark"
+              width={96}
+              height={96}
+              className="mx-auto h-24 w-24 rounded-3xl"
             />
+            <h3 className="mt-6 font-display text-3xl md:text-4xl font-semibold text-slate-900">
+              The <span className="gradient-text">Advertising Decision Platform</span>.
+            </h3>
+            <p className="mt-3 mx-auto max-w-xl text-muted-foreground">
+              Predict outcomes, allocate confidently and prove ROI before a
+              single dollar leaves your account.
+            </p>
           </div>
         </motion.div>
 
@@ -212,7 +236,7 @@ export function Hero() {
         {/* Trust bar */}
         <div className="mt-28">
           <div className="text-[10px] uppercase tracking-[0.25em] text-slate-400 text-center mb-6">
-            Forecasts across every major ad platform
+            Predictions across every major ad platform
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-slate-500">
             <PlatformBadge icon={<SiGoogleads />} name="Google Ads" />
