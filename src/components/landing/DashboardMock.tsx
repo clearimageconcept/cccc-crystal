@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ChartNoAxesCombined, TrendingUp } from "lucide-react";
+import { ArrowUpRight, ChartNoAxesCombined, TrendingUp, PanelLeft, ChevronLeft, ChevronRight, ShieldHalf, LockKeyhole, RotateCw, Share, Plus, Copy } from "lucide-react";
 
 const areaPoints = [
   40, 62, 55, 78, 70, 92, 85, 110, 100, 128, 122, 148, 140, 168,
@@ -34,21 +34,20 @@ export function DashboardMock() {
   }, []);
 
   return (
-    <div className="relative rounded-[1.5rem] border border-border bg-card shadow-[0_40px_100px_-30px_rgba(15,23,42,0.25)] overflow-hidden">
+    <div className="safari-window relative overflow-hidden">
       {/* Browser chrome */}
-      <div className="flex items-center gap-2 border-b border-border px-4 py-3 bg-muted/60">
-        <span className="h-2.5 w-2.5 rounded-full bg-muted" />
-        <span className="h-2.5 w-2.5 rounded-full bg-muted" />
-        <span className="h-2.5 w-2.5 rounded-full bg-muted" />
-        <div className="ml-3 flex-1 flex justify-center">
-          <div className="text-[11px] text-muted-foreground bg-card border border-border rounded-md px-3 py-1">
-            ciroas.app / campaign-planner
-          </div>
+      <div className="safari-toolbar">
+        <div className="safari-controls" aria-hidden="true">
+          <div className="safari-traffic-lights"><span /><span /><span /></div>
+          <PanelLeft className="safari-sidebar" size={17} strokeWidth={1.5} />
+          <ChevronLeft className="safari-navigation" size={18} strokeWidth={1.7} />
+          <ChevronRight className="safari-navigation opacity-40" size={18} strokeWidth={1.7} />
         </div>
-        <div className="hidden md:flex items-center gap-1.5 text-[10px] text-success font-medium">
-          <span className="h-1.5 w-1.5 rounded-full bg-muted animate-pulse" />
-          Live
+        <div className="safari-address-group">
+          <ShieldHalf className="safari-shield" size={15} strokeWidth={1.6} aria-hidden="true" />
+          <div className="safari-address"><LockKeyhole size={10} strokeWidth={1.6} aria-hidden="true" /><span>ciroas.app / campaign-planner</span><RotateCw className="safari-reload" size={12} strokeWidth={1.6} aria-hidden="true" /></div>
         </div>
+        <div className="safari-actions" aria-hidden="true"><Share size={17} strokeWidth={1.5} /><Plus size={18} strokeWidth={1.5} /><Copy size={16} strokeWidth={1.5} /></div>
       </div>
 
       {/* App body */}

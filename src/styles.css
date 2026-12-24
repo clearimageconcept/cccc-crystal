@@ -53,6 +53,13 @@
   --device: oklch(0.2 0.008 265);
   --device-metal: oklch(0.78 0.01 265);
   --success: oklch(0.46 0.12 155);
+  --safari-toolbar: oklch(0.97 0.002 265);
+  --safari-toolbar-edge: oklch(0.86 0.003 265);
+  --safari-address: oklch(0.925 0.002 265);
+  --safari-control: oklch(0.46 0.003 265);
+  --safari-close: oklch(0.69 0.2 27);
+  --safari-minimize: oklch(0.82 0.16 82);
+  --safari-maximize: oklch(0.73 0.18 145);
   --google-background: #FFFFFF;
   --google-border: #747775;
   --google-text: #1F1F1F;
@@ -237,13 +244,26 @@
   letter-spacing: -.02em;
 }
 .section-kicker::before { content: ""; display: inline-block; width: 1.5rem; height: 2px; background: var(--cyan); vertical-align: middle; margin-right: .65rem; }
-.macbook-display { position: relative; border: 12px solid var(--device); border-top-width: 25px; border-bottom-width: 30px; border-radius: 24px 24px 10px 10px; background: var(--device); box-shadow: var(--shadow-elegant); }
-.macbook-display > div:not(.macbook-camera):not(.macbook-wordmark) { border-radius: 7px; }
-.macbook-camera { position: absolute; top: -18px; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-foreground); }
-.macbook-wordmark { position: absolute; bottom: -24px; left: 0; right: 0; color: var(--device-metal); font-size: 10px; font-weight: 500; }
-.macbook-base { position: relative; width: calc(100% + 36px); margin-left: -18px; height: 22px; border-radius: 2px 2px 40% 40%; background: linear-gradient(var(--device-metal),var(--border),var(--device-metal)); box-shadow: 0 14px 18px -9px var(--muted-foreground); }
-.macbook-grip { width: 17%; height: 6px; margin: auto; border-radius: 0 0 7px 7px; background: var(--muted-foreground); }
+.safari-window { border: 1px solid var(--safari-toolbar-edge); border-radius: 12px; background: var(--card); box-shadow: var(--shadow-elegant); }
+.safari-toolbar { display: grid; grid-template-columns: 1fr minmax(0, 1.7fr) 1fr; align-items: center; gap: 16px; height: 54px; padding: 0 18px; background: linear-gradient(var(--card), var(--safari-toolbar)); border-bottom: 1px solid var(--safari-toolbar-edge); color: var(--safari-control); }
+.safari-controls, .safari-actions, .safari-address-group { display: flex; align-items: center; gap: 17px; min-width: 0; }
+.safari-actions { justify-content: flex-end; }
+.safari-traffic-lights { display: flex; align-items: center; gap: 8px; margin-right: 8px; flex-shrink: 0; }
+.safari-traffic-lights span { width: 12px; height: 12px; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+.safari-traffic-lights span:nth-child(1) { background: var(--safari-close); }
+.safari-traffic-lights span:nth-child(2) { background: var(--safari-minimize); }
+.safari-traffic-lights span:nth-child(3) { background: var(--safari-maximize); }
+.safari-address-group { gap: 10px; }
+.safari-address { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-width: 0; height: 29px; padding: 0 25px; border-radius: 6px; background: var(--safari-address); box-shadow: inset 0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent); font-size: 11px; }
+.safari-address span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.safari-reload { position: absolute; right: 9px; }
 .platform-directory { border-top: 1px solid var(--border); }
 .testimonial-editorial blockquote { font-size: 1.125rem; line-height: 1.7; }
 .google-sign-in { background: var(--google-background); color: var(--google-text); border: 1px solid var(--google-border); }
-@media (max-width: 640px) { .macbook-display { border-width: 6px; border-top-width: 18px; border-bottom-width: 25px; border-radius: 15px 15px 6px 6px; } .macbook-base { width: calc(100% + 16px); margin-left: -8px; height: 14px; } .macbook-camera { top: -12px; } }
+@media (max-width: 640px) {
+  .safari-toolbar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; height: 46px; padding: 0 12px; }
+  .safari-traffic-lights { gap: 5px; margin-right: 0; }
+  .safari-traffic-lights span { width: 9px; height: 9px; }
+  .safari-navigation, .safari-sidebar, .safari-shield, .safari-actions { display: none; }
+  .safari-address { font-size: 9px; padding: 0 20px 0 8px; }
+}

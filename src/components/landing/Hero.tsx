@@ -103,12 +103,9 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.2 }}
               className="relative"
             >
-              <div className="macbook-display" aria-label="MacBook product showcase">
-                <div className="macbook-camera" aria-hidden="true" />
+              <div aria-label="macOS Safari product showcase" role="region">
                 <DashboardMock />
-                <div className="macbook-wordmark">MacBook Pro</div>
               </div>
-              <div className="macbook-base" aria-hidden="true"><div className="macbook-grip" /></div>
             </motion.div>
 
             {/* Floating stat cards - phone no longer overlaps any of these */}
@@ -116,7 +113,7 @@ export function Hero() {
               initial={{ opacity: 0, x: -30, y: -10 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 0.7, delay: 0.9 }}
-              className="hidden sm:block absolute -top-6 -left-4 md:-left-10 z-20 animate-float"
+              className="hidden sm:block absolute -top-24 -left-4 md:-left-10 z-20 animate-float"
             >
               <StatCard label="Predicted ROAS" value="4.2x" sub="+18% accuracy" accent="violet" />
             </motion.div>
