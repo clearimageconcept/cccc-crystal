@@ -8,7 +8,7 @@ import { completedWeek, weeklyMetricsSchema } from "@/lib/weekly-summary";
 export const weeklyReportOptions = () => queryOptions({ queryKey: ["admin-weekly-reports"], queryFn: () => getWeeklyReports(), staleTime: 30000, retry: false });
 const dateLabel = (date: string) => new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-export function WeeklySummary() {
+export function WeeklySummary({ canManage = false }: { canManage?: boolean }) {
   const { data: reports } = useSuspenseQuery(weeklyReportOptions());
   const client = useQueryClient();
   const generate = useServerFn(createWeeklyReport);
@@ -31,7 +31,7 @@ export function WeeklySummary() {
   return <section aria-labelledby="weekly-summary-heading" className="mb-10 rounded-3xl border border-border bg-card p-6 sm:p-8">
     <div className="flex flex-wrap items-start justify-between gap-5">
       <div><div className="flex items-center gap-2 text-primary text-sm"><CalendarDays size={18} />Weekly intelligence</div><h2 id="weekly-summary-heading" className="text-2xl text-heading font-semibold mt-3">AI weekly summary</h2><p className="text-muted-foreground text-sm mt-2">{dateLabel(week.start)} to {dateLabel(reportEnd.toISOString())} · UTC</p></div>
-      {!current && <button className="btn-primary rounded-full px-5 py-3 inline-flex gap-2 items-center disabled:opacity-60" disabled={mutation.isPending} onClick={() => mutation.mutate({})}>{mutation.isPending ? <LoaderCircle size={18} className="animate-spin" /> : <FileText size={18} />}{mutation.isPending ? "Creating summary…" : "Generate weekly summary"}</button>}
+      {!current && canManage && <button className="btn-primary rounded-full px-5 py-3 inline-flex gap-2 items-center disabled:opacity-60" disabled={mutation.isPending} onClick={() => mutation.mutate({})}>{mutation.isPending ? <LoaderCircle size={18} className="animate-spin" /> : <FileText size={18} />}{mutation.isPending ? "Creating summary…" : "Generate weekly summary"}</button>}
       {current?.status === "generating" && <button className="rounded-full border border-border px-5 py-3 text-primary" onClick={() => client.invalidateQueries({ queryKey: ["admin-weekly-reports"] })}>Check for update</button>}
     </div>
     {metrics?.success && <dl className="grid sm:grid-cols-3 gap-5 mt-6 border-y border-border py-5">{[

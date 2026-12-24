@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border pt-16 pb-10 bg-slate-50/50">
+    <footer className="relative border-t border-border pt-16 pb-10 bg-background">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2">

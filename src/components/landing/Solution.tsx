@@ -63,7 +63,6 @@ export function Solution() {
           </div>
 
           <div className="relative">
-            <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-gradient-to-br from-violet-200/50 to-blue-200/40 blur-3xl" />
             <div className="relative rounded-3xl bg-white border border-border p-7 md:p-8 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.2)]">
               <div className="flex items-center justify-between">
                 <div className="font-display text-xl font-semibold text-slate-900">

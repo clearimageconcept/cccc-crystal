@@ -1,4 +1,4 @@
-import { Check, X, FileSpreadsheet, RefreshCw, Database, Wallet, Zap, Shield } from "lucide-react";
+import { Check, X, FileSpreadsheet, RefreshCw, Database, Wallet, Zap, Shield, ShieldCheck } from "lucide-react";
 
 const rows: {
   icon: React.ReactNode;
@@ -32,7 +32,6 @@ export function WhyCroas() {
         </div>
 
         <div className="relative">
-          <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-accent/40 via-accent/30 to-transparent blur-3xl" />
 
           {/* Desktop / tablet table */}
           <div className="relative hidden md:block overflow-hidden rounded-3xl border border-border bg-card shadow-[0_30px_80px_-30px_rgba(15,23,42,0.18)]">
@@ -44,10 +43,10 @@ export function WhyCroas() {
                 <div className="font-display text-base md:text-lg font-semibold text-muted-foreground">Traditional</div>
                 <div className="mt-1 text-[11px] text-muted-foreground">Spreadsheets & Guesswork</div>
               </div>
-              <div className="relative p-5 md:p-6 text-center border-l border-border bg-gradient-to-b from-accent to-card">
+              <div className="relative p-5 md:p-6 text-center border-l border-border bg-card">
                 <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-cyan to-primary" />
                 <div className="inline-flex items-center gap-1.5 font-display text-base md:text-lg font-semibold bg-gradient-to-r from-primary to-cyan bg-clip-text text-transparent">
-                  <RefreshCw className="h-4 w-4 text-primary" />
+                  <ShieldCheck className="h-5 w-5 text-success" />
                   CIROAS
                 </div>
                 <div className="mt-1 text-[11px] text-primary/80 font-medium">Predictive AI Platform</div>
@@ -69,8 +68,8 @@ export function WhyCroas() {
                   <X className="h-4 w-4 mt-0.5 text-destructive shrink-0" />
                   <span>{r.trad}</span>
                 </div>
-                <div className="p-4 md:p-5 border-l border-border flex items-start gap-2 text-sm bg-accent/40 group-hover:bg-accent/70 transition">
-                  <span className="mt-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-primary to-cyan shrink-0">
+                <div className="p-4 md:p-5 border-l border-border flex items-start gap-2 text-sm bg-card transition">
+                  <span className="mt-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-success shrink-0">
                     <Check className="h-3 w-3 text-primary-foreground" strokeWidth={3} />
                   </span>
                   <span className="font-medium text-foreground">{r.croas}</span>
@@ -78,7 +77,7 @@ export function WhyCroas() {
               </div>
             ))}
 
-            <div className="grid grid-cols-[1.1fr_2fr] border-t border-border bg-muted/60">
+            <div className="grid grid-cols-[1.1fr_2fr] border-t border-border bg-card">
               <div className="p-4 md:p-5 text-xs uppercase tracking-widest text-muted-foreground font-semibold">
                 Bottom Line
               </div>
@@ -97,7 +96,7 @@ export function WhyCroas() {
                 key={r.cap}
                 className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden"
               >
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-muted/60">
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-card">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-card text-muted-foreground border border-border">
                     {r.icon}
                   </span>
@@ -111,9 +110,9 @@ export function WhyCroas() {
                     </div>
                     <div className="mt-1.5 text-muted-foreground">{r.trad}</div>
                   </div>
-                  <div className="p-3 bg-accent/40">
+                  <div className="p-3 bg-card">
                     <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-primary font-semibold">
-                      <RefreshCw className="h-3 w-3" />
+                      <ShieldCheck className="h-4 w-4 text-success" />
                       CIROAS
                     </div>
                     <div className="mt-1.5 text-foreground font-medium">{r.croas}</div>
@@ -121,7 +120,7 @@ export function WhyCroas() {
                 </div>
               </div>
             ))}
-            <div className="rounded-2xl border border-border bg-muted/60 p-4 text-sm text-foreground">
+            <div className="rounded-2xl border border-border bg-card p-4 text-sm text-foreground">
               Teams on CIROAS report{" "}
               <span className="font-semibold text-primary">2.3× higher ROAS</span>{" "}
               and cut planning cycles from weeks to minutes.

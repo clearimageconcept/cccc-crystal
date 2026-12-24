@@ -15,6 +15,20 @@
       "when": 1798082596344,
       "tag": "0001_weekly_waitlist_reports",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798085307015,
+      "tag": "0002_dashboard_viewer_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798085393410,
+      "tag": "0003_optimize_viewer_access_policies",
+      "breakpoints": true
     }
   ]
 }

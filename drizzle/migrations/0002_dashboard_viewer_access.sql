@@ -1,0 +1,13 @@
+CREATE TABLE public.dashboard_viewers (email text PRIMARY KEY CHECK (email = lower(trim(email)) AND length(email) <= 255 AND email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'), invited_by uuid NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, DELETE ON public.dashboard_viewers TO authenticated;
+GRANT ALL ON public.dashboard_viewers TO service_role;
+ALTER TABLE public.dashboard_viewers ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Admins list viewers" ON public.dashboard_viewers FOR SELECT TO authenticated USING (public.has_role(auth.uid(),'admin'));
+CREATE POLICY "Admins add viewers" ON public.dashboard_viewers FOR INSERT TO authenticated WITH CHECK (public.has_role(auth.uid(),'admin') AND invited_by = auth.uid());
+CREATE POLICY "Admins remove viewers" ON public.dashboard_viewers FOR DELETE TO authenticated USING (public.has_role(auth.uid(),'admin'));
+CREATE FUNCTION public.can_view_dashboard() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT auth.uid() IS NOT NULL AND (public.has_role(auth.uid(),'admin') OR EXISTS (SELECT 1 FROM public.dashboard_viewers WHERE email = lower(auth.jwt()->>'email'))) $$;
+REVOKE ALL ON FUNCTION public.can_view_dashboard() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.can_view_dashboard() TO authenticated, service_role;
+CREATE POLICY "Invited viewers read waitlist" ON public.waitlist FOR SELECT TO authenticated USING ((SELECT public.can_view_dashboard()));
+CREATE POLICY "Invited viewers read shares" ON public.referral_shares FOR SELECT TO authenticated USING ((SELECT public.can_view_dashboard()));
+CREATE POLICY "Invited viewers read weekly reports" ON public.waitlist_weekly_reports FOR SELECT TO authenticated USING ((SELECT public.can_view_dashboard()));

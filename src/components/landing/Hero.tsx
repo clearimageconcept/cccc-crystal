@@ -18,20 +18,6 @@ import { trackCta } from "@/lib/analytics";
 export function Hero() {
   return (
     <section id="top" className="relative pt-32 pb-32 overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
-        <div
-          className="absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 80%)",
-          }}
-        />
-      </div>
-
       <div className="mx-auto max-w-6xl px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -94,7 +80,6 @@ export function Hero() {
 
         {/* Showcase */}
         <div className="relative mt-20 lg:mt-24">
-          <div className="pointer-events-none absolute -inset-12 rounded-[3rem] bg-gradient-to-br from-primary/30 via-accent/20 to-accent/30 blur-3xl" />
 
           <div className="relative mx-auto max-w-5xl">
             <motion.div
@@ -103,7 +88,7 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.2 }}
               className="relative"
             >
-              <div aria-label="macOS Safari product showcase" role="region">
+              <div className="pc-showcase" aria-label="macOS Safari product showcase" role="region">
                 <DashboardMock />
               </div>
             </motion.div>

@@ -1,7 +1,9 @@
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { assertAdminRole } from "./admin-access";
+import { assertAdminRole, assertDashboardAccess } from "./admin-access";
+
+import { viewerEmailSchema } from "./dashboard-viewers";
 
 const requireAdmin = createMiddleware({ type: "function" }).middleware([requireSupabaseAuth]).server(async ({ context, next }) => {
   const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
@@ -9,8 +11,43 @@ const requireAdmin = createMiddleware({ type: "function" }).middleware([requireS
   return next();
 });
 
-export const getWeeklyReports = createServerFn({ method: "GET" })
+const requireDashboard = createMiddleware({ type: "function" }).middleware([requireSupabaseAuth]).server(async ({ context, next }) => {
+  const { data, error } = await context.supabase.rpc("can_view_dashboard");
+  assertDashboardAccess(data, error);
+  return next();
+});
+
+export const getDashboardAccess = createServerFn({ method: "GET" })
+  .middleware([requireDashboard])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (error) throw new Error("We couldn't check dashboard access.");
+    if (!data) return { canManage: false, viewers: [] };
+    const result = await context.supabase.from("dashboard_viewers").select("email,created_at").order("email").limit(1000);
+    if (result.error) throw new Error("We couldn't load viewer access.");
+    return { canManage: true, viewers: result.data };
+  });
+
+export const addDashboardViewer = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
+  .inputValidator((data: unknown) => viewerEmailSchema.parse(data))
+  .handler(async ({ context, data }) => {
+    const { error } = await context.supabase.from("dashboard_viewers").upsert({ email: data.email, invited_by: context.userId }, { onConflict: "email", ignoreDuplicates: true });
+    if (error) throw new Error("We couldn't add this viewer. Please try again.");
+    return { email: data.email };
+  });
+
+export const removeDashboardViewer = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
+  .inputValidator((data: unknown) => viewerEmailSchema.parse(data))
+  .handler(async ({ context, data }) => {
+    const { error } = await context.supabase.from("dashboard_viewers").delete().eq("email", data.email);
+    if (error) throw new Error("We couldn't remove this viewer. Please try again.");
+    return { email: data.email };
+  });
+
+export const getWeeklyReports = createServerFn({ method: "GET" })
+  .middleware([requireDashboard])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase.from("waitlist_weekly_reports").select("week_start,week_end,status,metrics,summary,generated_at,model").order("week_start", { ascending: false }).limit(12);
     if (error) throw new Error("We couldn't load weekly summaries. Please try again.");
@@ -29,7 +66,7 @@ export const createWeeklyReport = createServerFn({ method: "POST" })
   });
 
 export const getAdminWaitlist = createServerFn({ method: "GET" })
-  .middleware([requireAdmin])
+  .middleware([requireDashboard])
   .inputValidator((data: unknown) => z.object({ page: z.number().int().min(1).max(100000).default(1), filter: z.enum(["all", "early", "demo"]).default("all"), q: z.string().trim().max(100).default("") }).parse(data))
   .handler(async ({ context, data }) => {
     const pageSize = 25;

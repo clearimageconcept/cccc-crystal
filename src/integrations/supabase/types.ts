@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      dashboard_viewers: {
+        Row: {
+          created_at: string
+          email: string
+          invited_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          invited_by: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          invited_by?: string
+        }
+        Relationships: []
+      }
       referral_shares: {
         Row: {
           channel: string
@@ -189,6 +208,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_view_dashboard: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

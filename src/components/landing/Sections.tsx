@@ -157,14 +157,14 @@ export function Features() {
 /*  PLATFORMS                                                                 */
 /* -------------------------------------------------------------------------- */
 const platforms = [
-  { name: "Google Ads", icon: <SiGoogleads />, color: "text-primary" },
-  { name: "Meta",       icon: <SiMeta />,       color: "text-primary" },
-  { name: "TikTok",     icon: <SiTiktok />,     color: "text-foreground" },
-  { name: "LinkedIn",   icon: <FaLinkedin />,   color: "text-primary" },
-  { name: "Pinterest",  icon: <SiPinterest />,  color: "text-primary" },
-  { name: "Reddit",     icon: <SiReddit />,     color: "text-primary" },
-  { name: "Snapchat",   icon: <SiSnapchat />,   color: "text-primary" },
-  { name: "X",          icon: <SiX />,          color: "text-foreground" },
+  { name: "Google Ads", icon: <SiGoogleads />, color: "platform-icon-google" },
+  { name: "Meta",       icon: <SiMeta />,       color: "platform-icon-meta" },
+  { name: "TikTok",     icon: <SiTiktok />,     color: "platform-icon-tiktok" },
+  { name: "LinkedIn",   icon: <FaLinkedin />,   color: "platform-icon-linkedin" },
+  { name: "Pinterest",  icon: <SiPinterest />,  color: "platform-icon-pinterest" },
+  { name: "Reddit",     icon: <SiReddit />,     color: "platform-icon-reddit" },
+  { name: "Snapchat",   icon: <SiSnapchat />,   color: "platform-icon-snapchat" },
+  { name: "X",          icon: <SiX />,          color: "platform-icon-x" },
 ];
 
 export function Platforms() {
@@ -216,10 +216,10 @@ export function HowItWorks() {
         <div className="process-list grid grid-cols-1 md:grid-cols-3 gap-10 relative">
           {steps.map((s) => (
             <div key={s.n} className="relative pt-8 border-t-2 border-primary/30">
-              <div className="font-display text-6xl font-semibold text-primary/30">
+              <div className="font-display process-number text-6xl font-semibold">
                 {s.n}
               </div>
-              <div className="mt-4 font-display text-xl font-semibold text-foreground">{s.t}</div>
+              <div className="process-title mt-4 font-display text-xl font-semibold">{s.t}</div>
               <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
             </div>
           ))}

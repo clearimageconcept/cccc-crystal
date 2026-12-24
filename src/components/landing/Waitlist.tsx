@@ -132,7 +132,6 @@ export function Waitlist() {
         />
 
         <div className="relative">
-          <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-violet-300/40 to-blue-300/40 blur-2xl pointer-events-none" />
           <div className="relative rounded-3xl border border-border bg-white p-6 md:p-8 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.2)]">
             {stage === "demo_success" ? (
               <SuccessBlock
@@ -147,7 +146,7 @@ export function Waitlist() {
                 />
 
                 {showDemo && (
-                  <div className="mt-8 relative rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-blue-50/60 p-6">
+                  <div className="mt-8 relative rounded-2xl border border-violet-200 bg-card p-6">
                     <button
                       onClick={() => setShowDemo(false)}
                       className="absolute right-3 top-3 rounded-full p-1.5 text-slate-500 hover:text-slate-900 hover:bg-white/60 transition"
@@ -200,7 +199,7 @@ export function Waitlist() {
 
                 <label className="block">
                   <span className="flex items-center justify-between text-sm">
-                    <span className="text-slate-800 font-medium">Email</span>
+                    <span className="text-foreground font-semibold">Email <span className="text-primary">(required)</span></span>
                     <span className="text-[11px] text-muted-foreground">Work email or Personal welcome.</span>
                   </span>
                   <input
@@ -272,7 +271,7 @@ export function Waitlist() {
                   />
                 </label>
 
-                <div className="space-y-3 rounded-2xl border border-border bg-slate-50/50 p-4">
+                <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
                   <label className="flex items-start gap-3 text-sm text-slate-700 select-none cursor-pointer">
                     <input type="checkbox" name="early_tester" className="mt-0.5 h-4 w-4 rounded border-border accent-violet-600" />
                     <span>
@@ -352,7 +351,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-sm text-slate-800 font-medium">{label}</span>
+      <span className="text-sm text-slate-800 font-medium">{label}{required && <span className="text-primary font-semibold"> (required)</span>}</span>
       <input
         name={name}
         type={type}
