@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { CheckCircle2, Loader2, AlertCircle, Check, X, Sparkles } from "lucide-react";
+import { CheckCircle2, Loader2, AlertCircle, Check, X, MonitorPlay } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
 import {
   SiGoogleads,
   SiMeta,
@@ -15,6 +16,8 @@ import { FaLinkedin } from "react-icons/fa";
 import { joinWaitlist, requestDemo } from "@/lib/waitlist.functions";
 import { SectionHeader } from "./Sections";
 import { trackFieldFocus, trackWaitlistSubmit, trackCta } from "@/lib/analytics";
+import { referralAttribution } from "@/lib/referrals";
+import { ReferralShare } from "./ReferralShare";
 
 const platforms: { name: string; icon: React.ReactNode }[] = [
   { name: "Google Ads", icon: <SiGoogleads /> },
@@ -34,11 +37,15 @@ type Stage = "form" | "success" | "demo_success";
 export function Waitlist() {
   const submit = useServerFn(joinWaitlist);
   const submitDemo = useServerFn(requestDemo);
+  const signupMutation = useMutation({ mutationFn: submit });
+  const demoMutation = useMutation({ mutationFn: submitDemo });
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const [stage, setStage] = useState<Stage>("form");
   const [message, setMessage] = useState<string>("");
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [signupId, setSignupId] = useState<string | null>(null);
+  const [referralCode, setReferralCode] = useState("");
+  const [confirmationToken, setConfirmationToken] = useState("");
   const [demoLoading, setDemoLoading] = useState(false);
   const [showDemo, setShowDemo] = useState(true);
 
@@ -68,16 +75,20 @@ export function Waitlist() {
       biggest_challenge: String(fd.get("biggest_challenge") ?? ""),
       receive_updates: fd.get("receive_updates") === "on",
       early_tester: fd.get("early_tester") === "on",
+      ...referralAttribution(window.location.search),
     };
 
     try {
-      const res = await submit({ data });
+      const res = await signupMutation.mutateAsync({ data });
       if (res.ok) {
         setStage("success");
         setState("idle");
         setSignupId(res.id);
+        setReferralCode(res.referralCode);
+        setConfirmationToken(res.confirmationToken);
         toast.success("You're on the waitlist. Check your inbox.");
         trackWaitlistSubmit("success", { platforms: selectedPlatforms.length });
+        window.__lovableEvents?.track?.("project.waitlist_signup", { channel: res.referralChannel, referred: res.referred });
       } else {
         setState("error");
         setMessage(res.message);
@@ -98,7 +109,7 @@ export function Waitlist() {
     setDemoLoading(true);
     trackCta("request_demo", "waitlist_success");
     try {
-      const res = await submitDemo({ data: { id: signupId } });
+      const res = await demoMutation.mutateAsync({ data: { id: signupId, token: confirmationToken } });
       if (res.ok) {
         setStage("demo_success");
       } else {
@@ -145,7 +156,7 @@ export function Waitlist() {
                       <X className="h-4 w-4" />
                     </button>
                     <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-violet-700 font-semibold">
-                      <Sparkles className="h-3.5 w-3.5" />
+                      <MonitorPlay className="h-3.5 w-3.5" />
                       Want a sneak peek?
                     </div>
                     <h4 className="mt-2 font-display text-xl font-semibold text-slate-900">
@@ -302,6 +313,7 @@ export function Waitlist() {
                 </p>
               </form>
             )}
+            {stage !== "form" && signupId && referralCode && confirmationToken && <ReferralShare id={signupId} code={referralCode} token={confirmationToken} />}
           </div>
         </div>
       </div>

@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Application decisions
+- Keep admin roles in public.user_roles and verify them on every admin server function with the authenticated caller client; route guards alone do not protect waitlist data.
+- Persist referral attribution and share actions in Lovable Cloud, using opaque public share codes and private confirmation tokens; never expose waitlist IDs or private fields in shared links.

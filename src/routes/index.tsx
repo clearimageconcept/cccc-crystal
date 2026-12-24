@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="relative min-h-screen overflow-x-clip">
+    <div className="landing-page relative min-h-screen overflow-x-clip">
       <Nav />
       <main>
         <Hero />

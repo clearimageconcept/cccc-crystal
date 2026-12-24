@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.referral_share": {
+      "event_schema_version": 1,
+      "description": "A successful waitlist member copies or opens a referral sharing option.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "enum": [
+              "copy",
+              "whatsapp",
+              "linkedin",
+              "x",
+              "email"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "type": "object"
+      }
+    },
+    "project.waitlist_signup": {
+      "event_schema_version": 1,
+      "description": "A waitlist signup succeeds, with its attributed referral channel.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "enum": [
+              "direct",
+              "other",
+              "copy",
+              "whatsapp",
+              "linkedin",
+              "x",
+              "email"
+            ],
+            "type": "string"
+          },
+          "referred": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "channel",
+          "referred"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

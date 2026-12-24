@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { shareChannels } from "./referrals";
 
 /* -------------------------------------------------------------------------- */
 /*  Validation                                                                */
@@ -33,6 +34,8 @@ const waitlistSchema = z.object({
   biggest_challenge: z.string().trim().max(1000).optional().or(z.literal("")),
   receive_updates: z.boolean().default(true),
   early_tester: z.boolean().default(false),
+  referral_code: z.string().uuid().or(z.literal("")).default(""),
+  referral_channel: z.enum([...shareChannels, "direct", "other"]).default("direct"),
 });
 
 export type WaitlistInput = z.infer<typeof waitlistSchema>;
@@ -133,6 +136,10 @@ export const joinWaitlist = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    const referral = data.referral_code
+      ? await supabaseAdmin.from("waitlist").select("id").eq("referral_code", data.referral_code).maybeSingle()
+      : null;
+    if (referral?.error) return { ok: false as const, code: "error" as const, message: "Please try joining again in a moment." };
     const payload = {
       first_name: data.first_name,
       last_name: data.last_name,
@@ -148,12 +155,14 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       receive_updates: data.receive_updates,
       early_tester: data.early_tester,
       status: "waitlist" as const,
+      referred_by: referral?.data?.id ?? null,
+      referral_channel: referral?.data ? data.referral_channel : "direct",
     };
 
     const { data: inserted, error } = await supabaseAdmin
       .from("waitlist")
       .insert(payload as never)
-      .select("id, first_name, last_name, email, phone, early_tester, joined_at")
+      .select("id, first_name, last_name, email, phone, early_tester, joined_at, referral_code, confirmation_token")
       .single();
 
     if (error) {
@@ -180,6 +189,8 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       phone: string;
       early_tester: boolean;
       joined_at: string;
+      referral_code: string;
+      confirmation_token: string;
     };
 
     // Fire and forget: emails should never break the signup response.
@@ -196,26 +207,38 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       ),
     ]);
 
-    return { ok: true as const, id: row.id };
+    return { ok: true as const, id: row.id, referralCode: row.referral_code, confirmationToken: row.confirmation_token, referralChannel: payload.referral_channel, referred: Boolean(payload.referred_by) };
   });
 
 export const requestDemo = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) =>
-    z.object({ id: z.string().uuid() }).parse(data),
+    z.object({ id: z.string().uuid(), token: z.string().uuid() }).parse(data),
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
+    const { data: updated, error } = await supabaseAdmin
       .from("waitlist")
       .update({
         demo_requested: true,
         demo_requested_at: new Date().toISOString(),
       } as never)
-      .eq("id", data.id);
+      .eq("id", data.id)
+      .eq("confirmation_token", data.token)
+      .select("id").maybeSingle();
 
-    if (error) {
+    if (error || !updated) {
       console.error("demo request error", error);
       return { ok: false as const, message: "Couldn't submit request. Please try again." };
     }
     return { ok: true as const };
+  });
+
+export const recordReferralShare = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ id: z.string().uuid(), token: z.string().uuid(), channel: z.enum(shareChannels) }).parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: owner, error: lookupError } = await supabaseAdmin.from("waitlist").select("id").eq("id", data.id).eq("confirmation_token", data.token).maybeSingle();
+    if (lookupError || !owner) return { ok: false as const };
+    const { error } = await supabaseAdmin.from("referral_shares").insert({ waitlist_id: owner.id, channel: data.channel });
+    return { ok: !error };
   });

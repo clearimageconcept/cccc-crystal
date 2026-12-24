@@ -1,6 +1,7 @@
 import { Linkedin, Mail } from "lucide-react";
 import logo from "@/assets/ciroas-logo.png.asset.json";
 import { trackCta } from "@/lib/analytics";
+import { Link } from "@tanstack/react-router";
 
 export function Footer() {
   return (
@@ -38,7 +39,7 @@ export function Footer() {
         </div>
         <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
           <div>© {new Date().getFullYear()} CIROAS. All rights reserved.</div>
-          <div>Clearimage Return On Ad Spend</div>
+          <div className="flex gap-5"><span>Clearimage Return On Ad Spend</span><Link to="/admin" className="text-primary">Admin</Link></div>
         </div>
       </div>
     </footer>

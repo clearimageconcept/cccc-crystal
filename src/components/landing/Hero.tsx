@@ -37,11 +37,11 @@ export function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-white/60 backdrop-blur px-4 py-1.5 text-xs text-muted-foreground shadow-sm"
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 backdrop-blur px-4 py-1.5 text-xs text-muted-foreground shadow-sm"
         >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
           </span>
           Early access open • 2,000+ marketers waiting
         </motion.div>
@@ -86,7 +86,7 @@ export function Hero() {
           <a
             href="#how"
             onClick={() => trackCta("see_how", "hero_secondary")}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-6 py-3.5 text-sm text-foreground hover:bg-accent transition"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm text-foreground hover:bg-accent transition"
           >
             See how it works
           </a>
@@ -94,7 +94,7 @@ export function Hero() {
 
         {/* Showcase */}
         <div className="relative mt-20 lg:mt-24">
-          <div className="pointer-events-none absolute -inset-12 rounded-[3rem] bg-gradient-to-br from-violet-300/30 via-blue-200/20 to-fuchsia-200/30 blur-3xl" />
+          <div className="pointer-events-none absolute -inset-12 rounded-[3rem] bg-gradient-to-br from-primary/30 via-accent/20 to-accent/30 blur-3xl" />
 
           <div className="relative mx-auto max-w-5xl">
             <motion.div
@@ -103,9 +103,12 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.2 }}
               className="relative"
             >
-              <DashboardMock />
-              <div className="mx-auto -mt-1 h-3 w-[92%] rounded-b-2xl bg-gradient-to-b from-slate-200 to-slate-100 border-x border-b border-slate-200" />
-              <div className="mx-auto mt-1 h-1.5 w-[40%] rounded-full bg-slate-200" />
+              <div className="macbook-display" aria-label="MacBook product showcase">
+                <div className="macbook-camera" aria-hidden="true" />
+                <DashboardMock />
+                <div className="macbook-wordmark">MacBook Pro</div>
+              </div>
+              <div className="macbook-base" aria-hidden="true"><div className="macbook-grip" /></div>
             </motion.div>
 
             {/* Floating stat cards - phone no longer overlaps any of these */}
@@ -140,10 +143,10 @@ export function Hero() {
           {/* Separate phone showcase row so it never overlaps the laptop or stat cards */}
           <div className="mt-20 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8 md:gap-12">
             <div className="hidden md:block text-right">
-              <div className="text-xs uppercase tracking-[0.25em] text-violet-600 font-semibold">
+              <div className="section-kicker">
                 On the go
               </div>
-              <h3 className="mt-3 font-display text-2xl font-semibold text-slate-900 leading-tight">
+              <h3 className="mt-3 font-display text-2xl font-semibold text-foreground leading-tight">
                 Same intelligence, in your pocket.
               </h3>
               <p className="mt-2 text-sm text-muted-foreground max-w-xs ml-auto">
@@ -155,10 +158,10 @@ export function Hero() {
               <PhoneMock />
             </div>
             <div className="hidden md:block">
-              <div className="text-xs uppercase tracking-[0.25em] text-blue-600 font-semibold">
+              <div className="section-kicker">
                 Always in sync
               </div>
-              <h3 className="mt-3 font-display text-2xl font-semibold text-slate-900 leading-tight">
+              <h3 className="mt-3 font-display text-2xl font-semibold text-foreground leading-tight">
                 Decide from anywhere.
               </h3>
               <p className="mt-2 text-sm text-muted-foreground max-w-xs">
@@ -182,7 +185,7 @@ export function Hero() {
           transition={{ duration: 0.7 }}
           className="mt-24"
         >
-          <div className="relative mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-gradient-to-br from-violet-50 via-white to-blue-50 p-10 md:p-14 text-center shadow-[0_40px_100px_-40px_rgba(139,92,246,0.35)]">
+          <div className="relative mx-auto max-w-4xl py-10 md:py-14 text-center">
             <img
               src={brandMark.url}
               alt="CIROAS brand mark"
@@ -190,7 +193,7 @@ export function Hero() {
               height={96}
               className="mx-auto h-24 w-24 rounded-3xl"
             />
-            <h3 className="mt-6 font-display text-3xl md:text-4xl font-semibold text-slate-900">
+            <h3 className="mt-6 font-display text-3xl md:text-4xl font-semibold text-foreground">
               The <span className="gradient-text">Advertising Decision Platform</span>.
             </h3>
             <p className="mt-3 mx-auto max-w-xl text-muted-foreground">
@@ -208,7 +211,7 @@ export function Hero() {
           transition={{ duration: 0.7 }}
           className="mt-16 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-8 items-center text-left"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.25)]">
+          <div className="relative overflow-hidden rounded-3xl border border-border shadow-[0_30px_80px_-30px_rgba(15,23,42,0.25)]">
             <img
               src={teamImg}
               alt="Marketing team reviewing ad performance dashboards"
@@ -219,10 +222,10 @@ export function Hero() {
             />
           </div>
           <div>
-            <div className="text-xs uppercase tracking-[0.25em] text-violet-600 font-semibold">
+            <div className="section-kicker">
               Built for real teams
             </div>
-            <h3 className="mt-3 font-display text-3xl md:text-4xl font-semibold text-slate-900 leading-tight">
+            <h3 className="mt-3 font-display text-3xl md:text-4xl font-semibold text-foreground leading-tight">
               For marketers, agencies and founders who spend every dollar with intent.
             </h3>
             <p className="mt-4 text-muted-foreground leading-relaxed">
@@ -235,10 +238,10 @@ export function Hero() {
 
         {/* Trust bar */}
         <div className="mt-28">
-          <div className="text-[10px] uppercase tracking-[0.25em] text-slate-400 text-center mb-6">
+          <div className="section-kicker text-center mb-6">
             Predictions across every major ad platform
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-muted-foreground">
             <PlatformBadge icon={<SiGoogleads />} name="Google Ads" />
             <PlatformBadge icon={<SiMeta />} name="Meta" />
             <PlatformBadge icon={<SiTiktok />} name="TikTok" />
@@ -254,7 +257,7 @@ export function Hero() {
 
 function PlatformBadge({ icon, name }: { icon: React.ReactNode; name: string }) {
   return (
-    <div className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition">
+    <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition">
       <span className="text-lg">{icon}</span>
       {name}
     </div>
@@ -276,27 +279,27 @@ function StatCard({
 }) {
   const ring =
     accent === "violet"
-      ? "border-violet-200 shadow-[0_20px_50px_-20px_rgba(139,92,246,0.35)]"
+      ? "border-border shadow-[0_20px_50px_-20px_rgba(139,92,246,0.35)]"
       : accent === "cyan"
-      ? "border-blue-200 shadow-[0_20px_50px_-20px_rgba(59,130,246,0.35)]"
-      : "border-fuchsia-200 shadow-[0_20px_50px_-20px_rgba(217,70,239,0.3)]";
+      ? "border-border shadow-[0_20px_50px_-20px_rgba(59,130,246,0.35)]"
+      : "border-border shadow-[0_20px_50px_-20px_rgba(217,70,239,0.3)]";
   return (
     <div
-      className={`rounded-2xl border ${ring} bg-white/95 backdrop-blur-xl px-5 py-4 min-w-[180px] text-left`}
+      className={`rounded-2xl border ${ring} bg-card/95 backdrop-blur-xl px-5 py-4 min-w-[180px] text-left`}
     >
-      <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500">
+      <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
         {label}
       </div>
-      <div className="mt-1.5 font-display text-3xl font-semibold text-slate-900 leading-none tabular-nums">
+      <div className="mt-1.5 font-display text-3xl font-semibold text-foreground leading-none tabular-nums">
         {value}
       </div>
       {sub && (
-        <div className="mt-2 text-xs font-medium text-emerald-600">↑ {sub}</div>
+        <div className="mt-2 text-xs font-medium text-success">↑ {sub}</div>
       )}
       {typeof progress === "number" && (
-        <div className="mt-3 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+        <div className="mt-3 h-1.5 rounded-full bg-muted overflow-hidden">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-blue-500"
+            className="h-full rounded-full bg-gradient-to-r from-primary to-cyan"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 1.4, delay: 1.5, ease: "easeOut" }}

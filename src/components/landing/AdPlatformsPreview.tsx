@@ -104,12 +104,12 @@ export function AdPlatformsPreview() {
   return (
     <div className="mx-auto max-w-6xl">
       <div className="text-center mb-8">
-        <div className="text-[10px] uppercase tracking-[0.25em] text-slate-400">
+        <div className="section-kicker">
           Live predictions, every major platform
         </div>
-        <div className="mt-2 text-sm text-slate-600">
-          A snapshot of what your CIROAS view looks like across ad networks.
-        </div>
+        <p className="mt-3 text-base text-muted-foreground">
+          Illustrative platform views with sample campaign data, not connected live accounts.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -120,7 +120,7 @@ export function AdPlatformsPreview() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_-25px_rgba(15,23,42,0.25)] hover:-translate-y-0.5 hover:shadow-[0_30px_60px_-25px_rgba(139,92,246,0.35)] transition"
+            className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_20px_50px_-25px_rgba(15,23,42,0.25)] hover:-translate-y-0.5 hover:shadow-[0_30px_60px_-25px_rgba(139,92,246,0.35)] transition"
           >
             {/* Platform chrome */}
             <header
@@ -145,14 +145,14 @@ export function AdPlatformsPreview() {
               {/* Metric row */}
               <div className="grid grid-cols-3 gap-2">
                 {s.metrics.map((m) => (
-                  <div key={m.l} className="rounded-lg bg-slate-50 border border-slate-100 p-2">
-                    <div className="text-[9px] uppercase tracking-wider text-slate-500">
+                  <div key={m.l} className="rounded-lg bg-muted border border-border p-2">
+                    <div className="text-[9px] uppercase tracking-wider text-muted-foreground">
                       {m.l}
                     </div>
-                    <div className="mt-0.5 font-display text-sm font-semibold text-slate-900 tabular-nums">
+                    <div className="mt-0.5 font-display text-sm font-semibold text-foreground tabular-nums">
                       {m.v}
                     </div>
-                    <div className="text-[10px] text-emerald-600 font-medium">↑ {m.d}</div>
+                    <div className="text-[10px] text-success font-medium">↑ {m.d}</div>
                   </div>
                 ))}
               </div>
@@ -161,8 +161,8 @@ export function AdPlatformsPreview() {
               <div className="mt-3 space-y-2">
                 {s.bars.map((b, idx) => (
                   <div key={b.l} className="flex items-center gap-2">
-                    <span className="w-28 text-[10px] text-slate-500 truncate">{b.l}</span>
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <span className="w-28 text-[10px] text-muted-foreground truncate">{b.l}</span>
+                    <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
                       <motion.div
                         className="h-full rounded-full"
                         style={{
@@ -174,7 +174,7 @@ export function AdPlatformsPreview() {
                         transition={{ duration: 1.1, delay: 0.3 + idx * 0.08 }}
                       />
                     </div>
-                    <span className="w-8 text-right text-[10px] font-medium text-slate-700 tabular-nums">
+                    <span className="w-8 text-right text-[10px] font-medium text-foreground tabular-nums">
                       {b.v}
                     </span>
                   </div>

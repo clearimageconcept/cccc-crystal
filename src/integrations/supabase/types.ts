@@ -14,11 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
+      referral_shares: {
+        Row: {
+          channel: string
+          created_at: string
+          id: string
+          waitlist_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          created_at?: string
+          id?: string
+          waitlist_id: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          id?: string
+          waitlist_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_shares_waitlist_id_fkey"
+            columns: ["waitlist_id"]
+            isOneToOne: false
+            referencedRelation: "waitlist"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       waitlist: {
         Row: {
           biggest_challenge: string | null
           business_type: string | null
           company: string | null
+          confirmation_token: string
           country: string | null
           created_at: string
           demo_requested: boolean
@@ -34,6 +84,9 @@ export type Database = {
           phone: string | null
           preferred_platform: string | null
           receive_updates: boolean
+          referral_channel: string
+          referral_code: string
+          referred_by: string | null
           status: string
         }
         ComputedFields: never
@@ -41,6 +94,7 @@ export type Database = {
           biggest_challenge?: string | null
           business_type?: string | null
           company?: string | null
+          confirmation_token?: string
           country?: string | null
           created_at?: string
           demo_requested?: boolean
@@ -56,12 +110,16 @@ export type Database = {
           phone?: string | null
           preferred_platform?: string | null
           receive_updates?: boolean
+          referral_channel?: string
+          referral_code?: string
+          referred_by?: string | null
           status?: string
         }
         Update: {
           biggest_challenge?: string | null
           business_type?: string | null
           company?: string | null
+          confirmation_token?: string
           country?: string | null
           created_at?: string
           demo_requested?: boolean
@@ -77,19 +135,37 @@ export type Database = {
           phone?: string | null
           preferred_platform?: string | null
           receive_updates?: boolean
+          referral_channel?: string
+          referral_code?: string
+          referred_by?: string | null
           status?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "waitlist_referred_by_fkey"
+            columns: ["referred_by"]
+            isOneToOne: false
+            referencedRelation: "waitlist"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      waitlist_summary: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -216,6 +292,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

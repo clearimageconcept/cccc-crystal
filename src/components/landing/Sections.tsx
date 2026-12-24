@@ -24,7 +24,7 @@ import {
   TbCurrencyDollar,
   TbScale,
   TbCalendarEvent,
-  TbSparkles,
+  TbBulb,
 } from "react-icons/tb";
 
 export function SectionHeader({
@@ -38,7 +38,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center mb-14">
-      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-xs text-muted-foreground shadow-sm">
+      <div className="section-kicker">
         {eyebrow}
       </div>
       <h2 className="mt-4 font-display text-4xl md:text-5xl font-semibold tracking-tight text-[color:var(--ink)]">
@@ -69,18 +69,18 @@ export function Problem() {
           title={<>Businesses lose money on ads <span className="gradient-text">every day.</span></>}
           desc="Most teams launch campaigns without knowing what to expect. The result is predictable: wasted spend and unmet targets."
         />
-        <ul className="mx-auto max-w-3xl divide-y divide-slate-100">
+        <ul className="mx-auto max-w-3xl divide-y divide-border">
           {items.map((i) => (
             <li key={i.title} className="flex items-start gap-5 py-5 group">
-              <span className="mt-0.5 shrink-0 flex h-11 w-11 items-center justify-center rounded-2xl text-rose-600 bg-rose-50 ring-1 ring-rose-100 group-hover:scale-105 transition">
+              <span className="mt-0.5 shrink-0 flex h-11 w-11 items-center justify-center rounded-2xl text-destructive bg-muted ring-1 ring-border group-hover:scale-105 transition">
                 {i.icon}
               </span>
               <div className="flex-1">
                 <div className="flex items-baseline gap-3">
-                  <div className="font-display text-lg font-semibold text-slate-900">
+                  <div className="font-display text-lg font-semibold text-foreground">
                     {i.title}
                   </div>
-                  <span className="h-px flex-1 bg-gradient-to-r from-rose-200/70 to-transparent" />
+                  <span className="h-px flex-1 bg-gradient-to-r from-muted/70 to-transparent" />
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
                   {i.d}
@@ -108,7 +108,7 @@ export function Features() {
     { i: <TbCurrencyDollar className="h-5 w-5"/>,  t: "Currency Support",        d: "Plan in your preferred currency." },
     { i: <TbScale className="h-5 w-5" />,          t: "Platform Comparison",     d: "See which channels win before committing." },
     { i: <TbCalendarEvent className="h-5 w-5" />,  t: "Campaign Planner",        d: "Multi campaign, multi platform, one plan." },
-    { i: <TbSparkles className="h-5 w-5" />,       t: "AI Recommendations",      d: "Suggestions tuned to your goals and margin." },
+    { i: <TbBulb className="h-5 w-5" />,       t: "AI Recommendations",      d: "Suggestions tuned to your goals and margin." },
   ];
   return (
     <section id="features" className="relative py-24">
@@ -118,7 +118,7 @@ export function Features() {
           title={<>Everything you need to plan <span className="gradient-text">smarter campaigns.</span></>}
         />
         <div className="relative mx-auto max-w-4xl">
-          <div className="pointer-events-none absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-violet-300/70 via-blue-300/40 to-transparent md:left-1/2" />
+          <div className="pointer-events-none absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary/70 via-cyan/40 to-transparent md:left-1/2" />
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-8 md:gap-x-14">
             {features.map((f, idx) => (
               <li
@@ -128,7 +128,7 @@ export function Features() {
                 }`}
               >
                 <span
-                  className={`absolute top-1 flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-violet-700 ring-1 ring-violet-100 shadow-[0_10px_30px_-15px_rgba(139,92,246,0.5)] ${
+                  className={`absolute top-1 flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-primary ring-1 ring-border shadow-[0_10px_30px_-15px_rgba(139,92,246,0.5)] ${
                     idx % 2 === 0
                       ? "left-0 md:left-auto md:right-[-22px]"
                       : "left-0 md:left-[-22px]"
@@ -137,7 +137,7 @@ export function Features() {
                   {f.i}
                 </span>
                 <div className={idx % 2 === 0 ? "md:pr-2" : "md:pl-2"}>
-                  <div className="font-display text-lg font-semibold text-slate-900">
+                  <div className="font-display text-lg font-semibold text-foreground">
                     {f.t}
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
@@ -157,14 +157,14 @@ export function Features() {
 /*  PLATFORMS                                                                 */
 /* -------------------------------------------------------------------------- */
 const platforms = [
-  { name: "Google Ads", icon: <SiGoogleads />, color: "text-[#4285F4]" },
-  { name: "Meta",       icon: <SiMeta />,       color: "text-[#0866FF]" },
-  { name: "TikTok",     icon: <SiTiktok />,     color: "text-slate-900" },
-  { name: "LinkedIn",   icon: <FaLinkedin />,   color: "text-[#0A66C2]" },
-  { name: "Pinterest",  icon: <SiPinterest />,  color: "text-[#E60023]" },
-  { name: "Reddit",     icon: <SiReddit />,     color: "text-[#FF4500]" },
-  { name: "Snapchat",   icon: <SiSnapchat />,   color: "text-[#FFFC00]" },
-  { name: "X",          icon: <SiX />,          color: "text-slate-900" },
+  { name: "Google Ads", icon: <SiGoogleads />, color: "text-primary" },
+  { name: "Meta",       icon: <SiMeta />,       color: "text-primary" },
+  { name: "TikTok",     icon: <SiTiktok />,     color: "text-foreground" },
+  { name: "LinkedIn",   icon: <FaLinkedin />,   color: "text-primary" },
+  { name: "Pinterest",  icon: <SiPinterest />,  color: "text-primary" },
+  { name: "Reddit",     icon: <SiReddit />,     color: "text-primary" },
+  { name: "Snapchat",   icon: <SiSnapchat />,   color: "text-primary" },
+  { name: "X",          icon: <SiX />,          color: "text-foreground" },
 ];
 
 export function Platforms() {
@@ -175,18 +175,18 @@ export function Platforms() {
           eyebrow="Supported Platforms"
           title={<>Cover every channel that <span className="gradient-text">matters.</span></>}
         />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="platform-directory grid grid-cols-2 md:grid-cols-4">
           {platforms.map((p) => (
             <div
               key={p.name}
-              className="card-glass rounded-2xl p-6 flex flex-col items-center justify-center gap-3"
+              className="flex items-center gap-3 px-2 py-7 border-b border-border"
             >
               <div
-                className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 border border-border ${p.color} text-2xl`}
+                className={`flex h-12 w-12 shrink-0 items-center justify-center ${p.color} text-2xl`}
               >
                 {p.icon}
               </div>
-              <div className="font-display text-base font-medium text-slate-900">
+              <div className="font-display text-base font-medium text-foreground">
                 {p.name}
               </div>
             </div>
@@ -213,13 +213,13 @@ export function HowItWorks() {
           eyebrow="How it Works"
           title={<>From goal to projection in <span className="gradient-text">under a minute.</span></>}
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative">
+        <div className="process-list grid grid-cols-1 md:grid-cols-3 gap-10 relative">
           {steps.map((s) => (
-            <div key={s.n} className="card-glass rounded-2xl p-8 relative">
-              <div className="font-display text-5xl font-semibold text-transparent bg-gradient-to-br from-violet-600 to-blue-600 bg-clip-text">
+            <div key={s.n} className="relative pt-8 border-t-2 border-primary/30">
+              <div className="font-display text-6xl font-semibold text-primary/30">
                 {s.n}
               </div>
-              <div className="mt-4 font-display text-xl font-semibold text-slate-900">{s.t}</div>
+              <div className="mt-4 font-display text-xl font-semibold text-foreground">{s.t}</div>
               <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
             </div>
           ))}
@@ -275,29 +275,23 @@ export function Testimonials() {
     <section className="relative py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
-          eyebrow="Loved by early users"
+          eyebrow="From the marketing community"
           title={<>What marketers are <span className="gradient-text">saying.</span></>}
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <p className="mb-8 text-center text-sm text-muted-foreground">Illustrative testimonials. Real early tester quotes will be added with permission.</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14">
           {items.map((t) => (
-            <figure key={t.n} className="card-glass rounded-2xl p-6 flex flex-col">
-              <div className="flex items-center gap-1 text-amber-400">
-                {"★★★★★".split("").map((s, i) => (
-                  <span key={i} className="text-sm">{s}</span>
-                ))}
-                <span className="ml-2 text-[11px] text-muted-foreground font-medium">
-                  Verified early tester
-                </span>
-              </div>
-              <blockquote className="mt-3 text-[15px] text-slate-700 leading-relaxed">
+            <figure key={t.n} className="testimonial-editorial py-8 border-t border-border flex flex-col">
+              <span className="text-primary text-4xl font-display" aria-hidden="true">“</span>
+              <blockquote className="mt-3 text-[15px] text-foreground leading-relaxed">
                 “{t.q}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-blue-500 text-white font-display font-semibold text-sm">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-primary to-cyan text-primary-foreground font-display font-semibold text-sm">
                   {t.init}
                 </div>
                 <div>
-                  <div className="text-sm font-medium text-slate-900">{t.n}</div>
+                  <div className="text-sm font-medium text-foreground">{t.n}</div>
                   <div className="text-xs text-muted-foreground">{t.r}</div>
                 </div>
               </figcaption>
