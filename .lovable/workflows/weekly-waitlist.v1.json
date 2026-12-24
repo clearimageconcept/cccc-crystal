@@ -1,0 +1,68 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.2.0",
+  "workflowId": "weekly-waitlist",
+  "description": "Creates a private AI briefing of the last completed week's waitlist activity for the admin dashboard.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "weekly-waitlist-monday",
+      "schedule": {
+        "cadence": {
+          "weekly": {
+            "days": [
+              "WORKFLOW_MANIFEST_WEEKDAY_V1_MONDAY"
+            ],
+            "hours": [
+              9
+            ]
+          }
+        },
+        "timeZone": "UTC",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "report-time",
+        "now": {
+          "stepId": "report-time",
+          "description": "Sets a stable reporting time for the last completed UTC week."
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "Create weekly briefing",
+        "step": {
+          "stepId": "generate-weekly-report",
+          "description": "Creates and saves a private AI weekly briefing for the admin dashboard.\n- Covers the last completed Monday-to-Sunday week in UTC.\n- Counts new signups, their Early Tester requests, and demo requests recorded during that week, including older signups.\n- Sends only aggregate counts and channel labels to AI Gateway, never names, emails or phone numbers.\n- Reuses an existing report and never automatically repeats a failed AI call.\n- Sends no emails and does not grant tester or demo access.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false,
+            "timeoutMs": 600000
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "order": {}
+      }
+    ],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
