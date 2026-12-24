@@ -46,7 +46,7 @@ export function Solution() {
             <div className="mt-10 space-y-6">
               {bullets.map((b) => (
                 <div key={b.t} className="flex gap-4 group">
-                  <div className="shrink-0 flex h-11 w-11 items-center justify-center rounded-xl border border-violet-100 bg-violet-50 text-violet-700 transition group-hover:scale-105">
+                  <div className="shrink-0 flex h-11 w-11 items-center justify-center rounded-xl border border-violet-100 bg-card text-primary transition group-hover:scale-105">
                     {b.i}
                   </div>
                   <div>
@@ -77,7 +77,7 @@ export function Solution() {
                 {transform.map(([from, to]) => (
                   <div
                     key={from}
-                    className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl border border-border bg-slate-50/50 px-4 py-3.5 hover:border-violet-200 hover:bg-violet-50/40 transition"
+                    className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 hover:border-violet-200 hover:bg-violet-50/40 transition"
                   >
                     <span className="text-sm text-slate-500 line-through decoration-rose-300 decoration-[1.5px]">
                       {from}

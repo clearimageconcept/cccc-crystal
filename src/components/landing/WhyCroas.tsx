@@ -59,7 +59,7 @@ export function WhyCroas() {
                 className={`grid grid-cols-[1.1fr_1fr_1fr] ${i !== rows.length - 1 ? "border-b border-border" : ""} group transition`}
               >
                 <div className="p-4 md:p-5 flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:bg-accent group-hover:text-primary transition">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-card text-muted-foreground group-hover:bg-accent group-hover:text-primary transition">
                     {r.icon}
                   </span>
                   <span className="text-sm font-medium text-foreground">{r.cap}</span>

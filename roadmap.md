@@ -7,6 +7,7 @@
 - [x] Add persisted weekly AI briefings and a Monday schedule; activates after publishing.
 - [x] Verify authenticated waitlist review, filters, real AI generation, report persistence and signed-out access rejection. Ten rule tests passed.
 
-- [ ] Apply plain white page backgrounds, process colors, required field labels, green checks and landscape mobile showcase.
-- [ ] Add secure email-based viewer invitations with no admin privileges.
-- [ ] Check desktop/mobile and owner/viewer access rules.
+- [x] Apply plain white page backgrounds, process colors, required field labels, green checks and landscape mobile showcase.
+- [x] Add secure email-based viewer invitations with no admin privileges.
+- [x] Check desktop/mobile and real owner add/remove flow; all 13 access/referral/report rule tests pass.
+- Viewer account live sign-in was not checked: temporary test-account permission was declined.

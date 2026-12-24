@@ -291,7 +291,7 @@
 .platform-icon-tiktok, .platform-icon-x { color: var(--foreground); }
 .pc-showcase { width: 100%; }
 @media (max-width: 767px) {
-  .pc-showcase { aspect-ratio: 1000 / 650; overflow: hidden; container-type: inline-size; }
+  .pc-showcase { aspect-ratio: 1000 / 670; overflow: hidden; container-type: inline-size; }
   .pc-showcase .safari-window { width: 1000px; transform: scale(calc(100cqw / 1000px)); transform-origin: top left; }
   .pc-showcase .safari-window > div:last-child { padding: 24px; }
   .pc-showcase .safari-window > div:last-child > div:nth-child(2) { grid-template-columns: repeat(4,minmax(0,1fr)); }
