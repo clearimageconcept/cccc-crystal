@@ -150,6 +150,40 @@ export type Database = {
           },
         ]
       }
+      waitlist_weekly_reports: {
+        Row: {
+          created_at: string
+          generated_at: string | null
+          metrics: NonNullable<Json>
+          model: string
+          status: string
+          summary: string | null
+          week_end: string
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          generated_at?: string | null
+          metrics: NonNullable<Json>
+          model?: string
+          status?: string
+          summary?: string | null
+          week_end: string
+          week_start: string
+        }
+        Update: {
+          created_at?: string
+          generated_at?: string | null
+          metrics?: NonNullable<Json>
+          model?: string
+          status?: string
+          summary?: string | null
+          week_end?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -163,6 +197,10 @@ export type Database = {
         Returns: boolean
       }
       waitlist_summary: { Args: Record<PropertyKey, never>; Returns: Json }
+      waitlist_weekly_metrics: {
+        Args: { _end: string; _start: string }
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin"

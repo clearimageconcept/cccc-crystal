@@ -9,6 +9,25 @@ const requireAdmin = createMiddleware({ type: "function" }).middleware([requireS
   return next();
 });
 
+export const getWeeklyReports = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.from("waitlist_weekly_reports").select("week_start,week_end,status,metrics,summary,generated_at,model").order("week_start", { ascending: false }).limit(12);
+    if (error) throw new Error("We couldn't load weekly summaries. Please try again.");
+    return data;
+  });
+
+export const createWeeklyReport = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
+  .handler(async () => {
+    try {
+      const { generateWeeklyReport } = await import("./weekly-summary.server");
+      return await generateWeeklyReport(new Date().toISOString());
+    } catch {
+      return { status: "unavailable" };
+    }
+  });
+
 export const getAdminWaitlist = createServerFn({ method: "GET" })
   .middleware([requireAdmin])
   .inputValidator((data: unknown) => z.object({ page: z.number().int().min(1).max(100000).default(1), filter: z.enum(["all", "early", "demo"]).default("all"), q: z.string().trim().max(100).default("") }).parse(data))
