@@ -29,6 +29,20 @@
       "when": 1798085393410,
       "tag": "0003_optimize_viewer_access_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798173844650,
+      "tag": "0004_restrict_viewers_to_dashboard_totals",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798173917294,
+      "tag": "0005_safe_weekly_report_overview",
+      "breakpoints": true
     }
   ]
 }

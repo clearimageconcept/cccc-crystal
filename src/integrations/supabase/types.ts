@@ -209,6 +209,10 @@ export type Database = {
     }
     Functions: {
       can_view_dashboard: { Args: Record<PropertyKey, never>; Returns: boolean }
+      dashboard_weekly_reports: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -216,6 +220,8 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_waitlist_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
+      waitlist_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       waitlist_summary: { Args: Record<PropertyKey, never>; Returns: Json }
       waitlist_weekly_metrics: {
         Args: { _end: string; _start: string }

@@ -4,9 +4,10 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertAdminRole, assertDashboardAccess } from "./admin-access";
 
 import { viewerEmailSchema } from "./dashboard-viewers";
+import { dashboardOverviewSchema, dashboardReportsSchema } from "./dashboard-overview";
 
 const requireAdmin = createMiddleware({ type: "function" }).middleware([requireSupabaseAuth]).server(async ({ context, next }) => {
-  const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+  const { data, error } = await context.supabase.rpc("is_waitlist_owner");
   assertAdminRole(data, error);
   return next();
 });
@@ -20,7 +21,7 @@ const requireDashboard = createMiddleware({ type: "function" }).middleware([requ
 export const getDashboardAccess = createServerFn({ method: "GET" })
   .middleware([requireDashboard])
   .handler(async ({ context }) => {
-    const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    const { data, error } = await context.supabase.rpc("is_waitlist_owner");
     if (error) throw new Error("We couldn't check dashboard access.");
     if (!data) return { canManage: false, viewers: [] };
     const result = await context.supabase.from("dashboard_viewers").select("email,created_at").order("email").limit(1000);
@@ -49,9 +50,17 @@ export const removeDashboardViewer = createServerFn({ method: "POST" })
 export const getWeeklyReports = createServerFn({ method: "GET" })
   .middleware([requireDashboard])
   .handler(async ({ context }) => {
-    const { data, error } = await context.supabase.from("waitlist_weekly_reports").select("week_start,week_end,status,metrics,summary,generated_at,model").order("week_start", { ascending: false }).limit(12);
+    const { data, error } = await context.supabase.rpc("dashboard_weekly_reports");
     if (error) throw new Error("We couldn't load weekly summaries. Please try again.");
-    return data;
+    return dashboardReportsSchema.parse(data);
+  });
+
+export const getDashboardOverview = createServerFn({ method: "GET" })
+  .middleware([requireDashboard])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.rpc("waitlist_overview");
+    if (error) throw new Error("We couldn't load the waitlist overview. Please try again.");
+    return dashboardOverviewSchema.parse(data);
   });
 
 export const createWeeklyReport = createServerFn({ method: "POST" })
@@ -66,7 +75,7 @@ export const createWeeklyReport = createServerFn({ method: "POST" })
   });
 
 export const getAdminWaitlist = createServerFn({ method: "GET" })
-  .middleware([requireDashboard])
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => z.object({ page: z.number().int().min(1).max(100000).default(1), filter: z.enum(["all", "early", "demo"]).default("all"), q: z.string().trim().max(100).default("") }).parse(data))
   .handler(async ({ context, data }) => {
     const pageSize = 25;

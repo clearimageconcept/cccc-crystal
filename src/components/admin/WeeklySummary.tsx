@@ -3,7 +3,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { CalendarDays, FileText, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import { createWeeklyReport, getWeeklyReports } from "@/lib/admin.functions";
-import { completedWeek, weeklyMetricsSchema } from "@/lib/weekly-summary";
+import { completedWeek } from "@/lib/weekly-summary";
+import { weeklyOverviewSchema } from "@/lib/dashboard-overview";
 
 export const weeklyReportOptions = () => queryOptions({ queryKey: ["admin-weekly-reports"], queryFn: () => getWeeklyReports(), staleTime: 30000, retry: false });
 const dateLabel = (date: string) => new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -14,7 +15,7 @@ export function WeeklySummary({ canManage = false }: { canManage?: boolean }) {
   const generate = useServerFn(createWeeklyReport);
   const week = completedWeek(new Date());
   const current = reports.find(report => new Date(report.week_start).toISOString() === week.start);
-  const metrics = current ? weeklyMetricsSchema.safeParse(current.metrics) : null;
+  const metrics = current ? weeklyOverviewSchema.safeParse(current.metrics) : null;
   const mutation = useMutation({
     mutationFn: generate,
     retry: false,
@@ -42,7 +43,7 @@ export function WeeklySummary({ canManage = false }: { canManage?: boolean }) {
     {current?.status === "ready" && <><p className="whitespace-pre-wrap text-foreground leading-relaxed mt-6">{current.summary}</p><p className="text-xs text-muted-foreground mt-5">AI-generated using aggregate totals only. Review suggestions before acting. Created {current.generated_at ? dateLabel(current.generated_at) : "this week"}.</p></>}
     {current?.status === "generating" && <p role="status" className="text-muted-foreground mt-6">The report is processing. Check for an update without starting another AI call.</p>}
     {current?.status === "failed" && <p role="alert" className="text-muted-foreground mt-6">This week's AI summary couldn't finish. The totals above remain available. Failed calls aren't automatically repeated; the next scheduled report covers the following week.</p>}
-    {!current && <p className="text-muted-foreground mt-6">Create a briefing for the last completed week, or wait for the Monday report. No names, emails or phone numbers are sent to AI Gateway.</p>}
+    {!current && <p className="text-muted-foreground mt-6">{canManage ? "Create a briefing for the last completed week, or wait for the Monday report." : "No summary is available for the last completed week yet. The owner can create it, or it will be prepared by the Monday report."} No names, emails or phone numbers are sent to AI Gateway.</p>}
     <p className="text-xs text-muted-foreground mt-5">Runs Mondays, 09:00–09:59 UTC, after publishing. Early Tester counts are requests, not approvals. Demo totals include requests from earlier signups.</p>
     {reports.filter(report => new Date(report.week_start).toISOString() !== week.start).map(report => <details key={report.week_start} className="border-t border-border mt-5 pt-4"><summary className="cursor-pointer text-primary">Week of {dateLabel(report.week_start)} · {report.status}</summary><p className="whitespace-pre-wrap leading-relaxed mt-3 text-muted-foreground">{report.status === "ready" ? report.summary : "No completed AI summary is available for this week."}</p></details>)}
   </section>;

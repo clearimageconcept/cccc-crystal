@@ -14,7 +14,7 @@ export function ViewerAccess() {
   const refresh = () => client.invalidateQueries({ queryKey: ["dashboard-access"] });
   const addMutation = useMutation({ mutationFn: add, onSuccess: async () => { await refresh(); toast.success("Viewer added. Share the dashboard link with them."); }, onError: () => toast.error("We couldn't add this viewer. Please try again.") });
   const removeMutation = useMutation({ mutationFn: remove, onSuccess: async () => { await refresh(); toast.success("Viewer access removed."); }, onError: () => toast.error("We couldn't remove access. Please try again.") });
-  if (!data.canManage) return <p className="mb-8 text-muted-foreground">Read-only access. You can review entries and saved summaries, but cannot manage access or create reports.</p>;
+  if (!data.canManage) return <p className="mb-8 text-muted-foreground">Read-only access to overview totals and saved AI weekly summaries. Signup lists and referral channels are private to the owner.</p>;
   return <section className="mb-10 rounded-3xl border border-border bg-card p-6" aria-labelledby="viewer-access-heading">
     <h2 id="viewer-access-heading" className="text-2xl text-heading font-semibold">Dashboard viewers</h2>
     <p className="mt-2 text-muted-foreground text-sm">Add an email for read-only access. Viewers cannot invite others or generate reports. No admin role is granted.</p>
