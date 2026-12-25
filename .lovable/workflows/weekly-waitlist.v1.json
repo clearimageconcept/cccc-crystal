@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "sdkVersion": "1.2.0",
+  "sdkVersion": "1.4.0",
   "workflowId": "weekly-waitlist",
   "description": "Creates a private AI briefing of the last completed week's waitlist activity for the admin dashboard.",
   "workflowVersion": "v1",
