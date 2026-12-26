@@ -25,7 +25,7 @@ function PrivacyPage() {
       <main className="pt-32 pb-24">
         <BackNav />
         <article className="mx-auto max-w-3xl px-6">
-          <h1 className="font-display text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">Privacy Policy</h1>
+          <h1 className="font-sans tracking-normal text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">Privacy Policy</h1>
           <p className="mt-2 text-xs uppercase tracking-widest text-slate-400">Last updated: July 2026</p>
 
           <p className="mt-6 text-slate-700">
@@ -33,7 +33,7 @@ function PrivacyPage() {
             protecting your personal information.
           </p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">Information we collect</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">Information we collect</h2>
           <p className="mt-2 text-slate-700">When you join our waitlist, we may collect:</p>
           <ul className="mt-3 space-y-1.5 text-slate-700 list-disc list-inside">
             <li>Your name</li>
@@ -43,7 +43,7 @@ function PrivacyPage() {
             <li>Basic technical information such as your browser type and device information for security and analytics purposes</li>
           </ul>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">Why we collect your information</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">Why we collect your information</h2>
           <ul className="mt-3 space-y-1.5 text-slate-700 list-disc list-inside">
             <li>Add you to the CIROAS waitlist</li>
             <li>Send updates about product development and launch progress</li>
@@ -52,20 +52,20 @@ function PrivacyPage() {
             <li>Improve our products and user experience</li>
           </ul>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">How we protect your information</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">How we protect your information</h2>
           <p className="mt-2 text-slate-700">
             We use reasonable technical and organizational measures to protect your
             personal information from unauthorized access, loss or misuse.
           </p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">Data sharing</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">Data sharing</h2>
           <p className="mt-2 text-slate-700">
             We do <strong>not sell, rent or trade your personal information</strong> to
             third parties. We may use trusted service providers to help us operate our
             website and send emails, but only where necessary to provide our services.
           </p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">Your choices</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">Your choices</h2>
           <p className="mt-2 text-slate-700">
             You can unsubscribe from our emails at any time using the unsubscribe link
             included in our communications. If you'd like us to delete your information

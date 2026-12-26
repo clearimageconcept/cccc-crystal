@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { CheckCircle2, Loader2, AlertCircle, Check, X, MonitorPlay } from "lucide-react";
+import { Loader2, AlertCircle, Check, X } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import {
   SiGoogleads,
@@ -146,18 +146,17 @@ export function Waitlist() {
                 />
 
                 {showDemo && (
-                  <div className="mt-8 relative rounded-2xl border border-violet-200 bg-card p-6">
+                  <div className="mt-8 relative border-t border-border pt-8 pb-2">
                     <button
                       onClick={() => setShowDemo(false)}
-                      className="absolute right-3 top-3 rounded-full p-1.5 text-slate-500 hover:text-slate-900 hover:bg-white/60 transition"
+                      className="absolute right-0 top-4 rounded-full p-1.5 text-button-blue transition"
                       aria-label="Close"
                     >
                       <X className="h-4 w-4" />
                     </button>
-                    <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-violet-700 font-semibold">
-                      <MonitorPlay className="h-3.5 w-3.5" />
+                    <h3 className="pr-8 font-display text-3xl font-semibold leading-tight">
                       Want a sneak peek?
-                    </div>
+                    </h3>
                     <h4 className="mt-2 font-display text-xl font-semibold text-slate-900">
                       Request access to the CIROAS Demo.
                     </h4>
@@ -168,7 +167,7 @@ export function Waitlist() {
                     <div className="mt-5 flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => setShowDemo(false)}
-                        className="rounded-full border border-border bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+                        className="btn-primary rounded-full px-5 py-2.5 text-sm font-medium"
                       >
                         Close
                       </button>
@@ -248,8 +247,8 @@ export function Waitlist() {
                           onClick={() => { togglePlatform(p.name); trackCta(`platform:${p.name}`, "waitlist"); }}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                             active
-                              ? "border-violet-300 bg-violet-50 text-violet-700 shadow-[0_4px_14px_-6px_rgba(139,92,246,0.45)]"
-                              : "border-border bg-white text-slate-600 hover:text-slate-900 hover:border-slate-300"
+                              ? "border-button-blue bg-button-blue text-white"
+                              : "border-button-blue bg-white text-button-blue hover:bg-accent"
                           }`}
                         >
                           {active ? <Check className="h-3 w-3" /> : <span className="text-sm">{p.icon}</span>}
@@ -323,9 +322,10 @@ export function Waitlist() {
 function SuccessBlock({ title, body }: { title: string; body: string }) {
   return (
     <div className="flex flex-col items-center text-center py-8">
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-blue-500 text-white">
-        <CheckCircle2 className="h-7 w-7" />
-      </div>
+      <svg className="signup-checkmark h-20 w-20 text-button-blue" viewBox="0 0 80 80" role="img" aria-label="Signup confirmed">
+        <circle className="signup-checkmark-ring" cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeWidth="3" pathLength="1" />
+        <path className="signup-checkmark-tick" d="M24 40L35 51L56 29" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+      </svg>
       <h3 className="mt-4 font-display text-2xl font-semibold text-slate-900">{title}</h3>
       <p className="mt-2 text-muted-foreground max-w-md">{body}</p>
     </div>

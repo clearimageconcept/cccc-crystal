@@ -234,41 +234,17 @@ export function HowItWorks() {
 /* -------------------------------------------------------------------------- */
 export function Testimonials() {
   const items = [
-    // Europe x2
     {
-      q: "We've tested CIROAS on three of our SaaS accounts and the projections landed within 9% of the real numbers. Board reporting got easier.",
-      n: "Elena Vasquez", r: "Head of Growth, Nordic SaaS Studio (Stockholm, Sweden)", init: "EV",
+      q: "Planning our advertising budget around clear goals would help us make more confident decisions for our next apparel campaign.",
+      n: "Obsgini Apparel", r: "Apparel brand · Nigeria", init: "OA",
     },
     {
-      q: "We've tested CIROAS across two Q4 campaigns. Predicting ROAS before spending stopped us from over investing in a channel that never converted.",
-      n: "Thomas Becker", r: "Marketing Director, Ateliermark (Berlin, Germany)", init: "TB",
-    },
-    // Africa x2
-    {
-      q: "We've tested CIROAS on a Meta and TikTok mix for a fintech launch. The AI split beat our own plan by roughly 34%.",
-      n: "Hannah Okafor", r: "Growth Lead, Kestrel Home E-commerce (Lagos, Nigeria)", init: "HO",
+      q: "Being able to compare channels before we spend would help us plan campaigns around bookings, not just clicks.",
+      n: "Icempire Shortlet", r: "Shortlet hospitality · Lagos, Nigeria", init: "IS",
     },
     {
-      q: "We've tested CIROAS for our client roster and I can finally price retainers on numbers instead of gut feel. That alone paid for the tool.",
-      n: "Youssef El-Amrani", r: "Founder, Casablanca Media (Rabat, Morocco)", init: "YE",
-    },
-    // Americas x2
-    {
-      q: "We've tested CIROAS across three DTC brands. Our paid social ROAS moved from 2.1x to 4.6x once we let the AI decide allocation.",
-      n: "Priya Ramanathan", r: "CMO, Lumen Beauty (Austin, USA)", init: "PR",
-    },
-    {
-      q: "We've tested CIROAS on a full Google + Meta quarter. Finally a projection tool that treats profit as the real metric.",
-      n: "Diego Alvarez", r: "Independent Consultant (Buenos Aires, Argentina)", init: "DA",
-    },
-    // Asia x2
-    {
-      q: "We've tested CIROAS on regional TikTok and LinkedIn campaigns. The country level CPC modelling was uncomfortably accurate.",
-      n: "Layla Al-Mansoori", r: "Performance Lead, Zenith Digital (Dubai, UAE)", init: "LA",
-    },
-    {
-      q: "We've tested CIROAS for our client's Q1 pipeline. It flagged a wrong split before we launched and saved close to $12k in wasted spend.",
-      n: "Kenji Nakamura", r: "Media Director, Aozora Growth (Tokyo, Japan)", init: "KN",
+      q: "Bringing budget, revenue and profit into one view would make campaign planning easier to explain to our team.",
+      n: "Nordic SaaS Studio", r: "Software company · Stockholm, Sweden", init: "NS",
     },
   ];
   return (
@@ -278,8 +254,8 @@ export function Testimonials() {
           eyebrow="From the marketing community"
           title={<>What marketers are <span className="gradient-text">saying.</span></>}
         />
-        <p className="mb-8 text-center text-sm text-muted-foreground">Illustrative testimonials. Real early tester quotes will be added with permission.</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14">
+        <p className="mb-8 text-center text-sm text-muted-foreground">Illustrative testimonial drafts, not verified endorsements. Approved early tester quotes will replace these.</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10">
           {items.map((t) => (
             <figure key={t.n} className="testimonial-editorial py-8 border-t border-border flex flex-col">
               <span className="text-primary text-4xl font-display" aria-hidden="true">“</span>
@@ -287,7 +263,7 @@ export function Testimonials() {
                 “{t.q}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-primary to-cyan text-primary-foreground font-display font-semibold text-sm">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-button-blue text-white font-display font-semibold text-sm">
                   {t.init}
                 </div>
                 <div>

@@ -54,7 +54,7 @@ export function Nav() {
             <a
               href="#waitlist"
               onClick={() => trackCta("join_waitlist", "nav")}
-              className="hidden sm:inline-flex items-center rounded-full bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-md hover:border-violet-300 px-5 py-2 text-sm font-medium transition"
+              className="btn-primary hidden sm:inline-flex items-center rounded-full px-5 py-2 text-sm font-medium transition"
             >
               Join Waitlist
             </a>
@@ -88,7 +88,7 @@ export function Nav() {
             <a
               href="#waitlist"
               onClick={() => { setOpen(false); trackCta("join_waitlist", "nav_mobile"); }}
-              className="mt-2 inline-flex justify-center rounded-full bg-white text-slate-900 border border-slate-200 px-5 py-2.5 text-sm font-medium"
+              className="btn-primary mt-2 inline-flex justify-center rounded-full px-5 py-2.5 text-sm font-medium"
             >
               Join Waitlist
             </a>

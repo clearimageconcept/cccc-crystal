@@ -25,7 +25,7 @@ function TermsPage() {
       <main className="pt-32 pb-24">
         <BackNav />
         <article className="mx-auto max-w-3xl px-6">
-          <h1 className="font-display text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">Terms of Service</h1>
+          <h1 className="font-sans tracking-normal text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">Terms of Service</h1>
           <p className="mt-6 text-slate-700">Our terms are:</p>
           <ul className="mt-4 space-y-2 text-slate-700 list-disc list-inside">
             <li>Joining the waitlist doesn't guarantee immediate access.</li>

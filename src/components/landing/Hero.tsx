@@ -72,7 +72,7 @@ export function Hero() {
           <a
             href="#how"
             onClick={() => trackCta("see_how", "hero_secondary")}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm text-foreground hover:bg-accent transition"
+            className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm transition"
           >
             See how it works
           </a>

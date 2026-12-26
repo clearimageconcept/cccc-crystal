@@ -25,7 +25,7 @@ function AboutPage() {
       <main className="pt-32 pb-24">
         <BackNav />
         <article className="mx-auto max-w-3xl px-6 prose prose-slate">
-          <h1 className="font-display text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">About CIROAS</h1>
+          <h1 className="font-sans tracking-normal text-4xl md:text-5xl font-semibold text-[color:var(--ink)]">About CIROAS</h1>
           <p className="mt-4 text-muted-foreground text-lg">
             CIROAS is an AI powered advertising decision platform that helps businesses
             estimate campaign performance before launching ads. Instead of guessing
@@ -33,20 +33,20 @@ function AboutPage() {
             by predictive insights.
           </p>
 
-          <h2 className="mt-10 font-display text-2xl font-semibold text-slate-900">Mission</h2>
+          <h2 className="mt-10 font-sans tracking-normal text-2xl font-semibold text-slate-900">Mission</h2>
           <p className="mt-2 text-slate-700">
             Help businesses eliminate guesswork by providing the tools, data and AI
             recommendations needed to confidently plan, launch, optimize and measure
             profitable advertising campaigns across every major advertising platform.
           </p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">Vision</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">Vision</h2>
           <p className="mt-2 text-slate-700">
             Empower every business, marketer and agency to make smarter advertising
             decisions using AI, predictive analytics and real time marketing intelligence.
           </p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">Why we're building CIROAS</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">Why we're building CIROAS</h2>
           <p className="mt-2 text-slate-700">
             Digital advertising has become more powerful than ever, but it has also
             become more complex and expensive. Every day, businesses spend significant
@@ -73,7 +73,7 @@ function AboutPage() {
             advertising penny work harder.
           </p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold text-slate-900">Founder</h2>
+          <h2 className="mt-8 font-sans tracking-normal text-2xl font-semibold text-slate-900">Founder</h2>
           <p className="mt-2 text-slate-700">
             CIROAS was created by <strong>Ayodeji Oshinowo</strong>, founder of
             <strong> Clearimage Concept</strong>, a creative and digital agency focused
