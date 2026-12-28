@@ -242,10 +242,6 @@ export function Testimonials() {
       q: "Being able to compare channels before we spend would help us plan campaigns around bookings, not just clicks.",
       n: "Icempire Shortlet", r: "Shortlet hospitality · Lagos, Nigeria", init: "IS",
     },
-    {
-      q: "Bringing budget, revenue and profit into one view would make campaign planning easier to explain to our team.",
-      n: "Nordic SaaS Studio", r: "Software company · Stockholm, Sweden", init: "NS",
-    },
   ];
   return (
     <section className="relative py-24">
@@ -255,7 +251,7 @@ export function Testimonials() {
           title={<>What marketers are <span className="gradient-text">saying.</span></>}
         />
         <p className="mb-8 text-center text-sm text-muted-foreground">Illustrative testimonial drafts, not verified endorsements. Approved early tester quotes will replace these.</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-x-10">
           {items.map((t) => (
             <figure key={t.n} className="testimonial-editorial py-8 border-t border-border flex flex-col">
               <span className="text-primary text-4xl font-display" aria-hidden="true">“</span>
