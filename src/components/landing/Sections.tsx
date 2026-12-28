@@ -235,12 +235,12 @@ export function HowItWorks() {
 export function Testimonials() {
   const items = [
     {
-      q: "Planning our advertising budget around clear goals would help us make more confident decisions for our next apparel campaign.",
-      n: "Obsgini Apparel", r: "Apparel brand · Nigeria", init: "OA",
+      q: "For a men's fashion store like ours, every ad should bring us closer to a sale. We're looking forward to using CIROAS to plan our budget around the right shoppers, not just more clicks.",
+      n: "Obsgini Apparel", r: "Men's fashion retail · Nigeria", init: "OA",
     },
     {
-      q: "Being able to compare channels before we spend would help us plan campaigns around bookings, not just clicks.",
-      n: "Icempire Shortlet", r: "Shortlet hospitality · Lagos, Nigeria", init: "IS",
+      q: "An apartment booking matters more to us than a busy ad dashboard. We'd use CIROAS to compare channels and plan our spend around guests looking for a serviced apartment in Lagos.",
+      n: "Icempire Shortlet", r: "Short-let serviced apartments · Lagos, Nigeria", init: "IS",
     },
   ];
   return (
@@ -250,7 +250,7 @@ export function Testimonials() {
           eyebrow="From the marketing community"
           title={<>What marketers are <span className="gradient-text">saying.</span></>}
         />
-        <p className="mb-8 text-center text-sm text-muted-foreground">Illustrative testimonial drafts, not verified endorsements. Approved early tester quotes will replace these.</p>
+        <p className="mb-8 text-center text-sm text-muted-foreground">Draft quotes tailored to these businesses, not verified customer endorsements.</p>
         <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-x-10">
           {items.map((t) => (
             <figure key={t.n} className="testimonial-editorial py-8 border-t border-border flex flex-col">

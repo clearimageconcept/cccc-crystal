@@ -2,7 +2,8 @@
 - [x] Update signup confirmation animation, demo invitation, solid blue actions and readable informational-page headings.
 - [x] Reduce testimonials to three clearly labelled drafts and verify desktop/mobile presentation.
 - [x] Remove the invented Nordic SaaS Studio testimonial and arrange the remaining two testimonials.
-- [ ] Replace Obsgini Apparel and Icempire Shortlet drafts with approved quotes and avatars; waiting for wording and images.
+- [x] Write tailored testimonial drafts for Obsgini Apparel’s men's fashion store and Icempire’s Lagos serviced apartments.
+- [ ] Add approved testimonial avatars; waiting for profile photos or company logos.
 - [x] Show both Join Waitlist and See how it works in the header and phone menu.
 - [ ] Configure external hosting or migration; waiting for the choice between keeping Lovable Cloud and using a separate Supabase project.
 - [ ] Restrict signup rows and referral channels to the authenticated owner; keep aggregate overview and AI summaries available to invited viewers.
