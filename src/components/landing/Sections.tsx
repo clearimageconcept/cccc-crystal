@@ -1,3 +1,5 @@
+import fashionAvatar from "@/assets/testimonial-fashion.webp.asset.json";
+import apartmentsAvatar from "@/assets/testimonial-apartments.webp.asset.json";
 import {
   SiGoogleads,
   SiMeta,
@@ -236,11 +238,11 @@ export function Testimonials() {
   const items = [
     {
       q: "For a men's fashion store like ours, every ad should bring us closer to a sale. We're looking forward to using CIROAS to plan our budget around the right shoppers, not just more clicks.",
-      n: "Obsgini Apparel", r: "Men's fashion retail · Nigeria", init: "OA",
+      n: "Obsgini Apparel", r: "Men's fashion retail · Nigeria", avatar: fashionAvatar.url,
     },
     {
       q: "An apartment booking matters more to us than a busy ad dashboard. We'd use CIROAS to compare channels and plan our spend around guests looking for a serviced apartment in Lagos.",
-      n: "Icempire Shortlet", r: "Short-let serviced apartments · Lagos, Nigeria", init: "IS",
+      n: "Icempire Shortlet", r: "Short-let serviced apartments · Lagos, Nigeria", avatar: apartmentsAvatar.url,
     },
   ];
   return (
@@ -250,7 +252,7 @@ export function Testimonials() {
           eyebrow="From the marketing community"
           title={<>What marketers are <span className="gradient-text">saying.</span></>}
         />
-        <p className="mb-8 text-center text-sm text-muted-foreground">Draft quotes tailored to these businesses, not verified customer endorsements.</p>
+        <p className="mb-8 text-center text-sm text-muted-foreground">Draft quotes tailored to these businesses, not verified customer endorsements. Avatars are illustrations, not customer photos.</p>
         <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-x-10">
           {items.map((t) => (
             <figure key={t.n} className="testimonial-editorial py-8 border-t border-border flex flex-col">
@@ -259,10 +261,15 @@ export function Testimonials() {
                 “{t.q}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-button-blue text-white font-display font-semibold text-sm">
-                  {t.init}
-                </div>
-                <div>
+                <img
+                  src={t.avatar}
+                  alt={`Illustrative avatar for ${t.n}, not a customer photo`}
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  className="h-11 w-11 shrink-0 rounded-full object-cover"
+                />
+                <div className="min-w-0">
                   <div className="text-sm font-medium text-foreground">{t.n}</div>
                   <div className="text-xs text-muted-foreground">{t.r}</div>
                 </div>

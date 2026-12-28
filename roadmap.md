@@ -3,9 +3,10 @@
 - [x] Reduce testimonials to three clearly labelled drafts and verify desktop/mobile presentation.
 - [x] Remove the invented Nordic SaaS Studio testimonial and arrange the remaining two testimonials.
 - [x] Write tailored testimonial drafts for Obsgini Apparel’s men's fashion store and Icempire’s Lagos serviced apartments.
-- [ ] Add approved testimonial avatars; waiting for profile photos or company logos.
+- [x] Add random illustrative avatars to both testimonial profiles.
+- [x] Inventory external hosting dependencies and document safe migration steps.
 - [x] Show both Join Waitlist and See how it works in the header and phone menu.
-- [ ] Configure external hosting or migration; waiting for the choice between keeping Lovable Cloud and using a separate Supabase project.
+- [ ] Prepare migration to the owner’s Supabase and Vercel; retain Lovable Cloud until verified. Waiting for destination project details and the Cloud export.
 - [ ] Restrict signup rows and referral channels to the authenticated owner; keep aggregate overview and AI summaries available to invited viewers.
 - [ ] Add rolling last 7-day and last 30-day signup totals for both access levels.
 - [ ] Verify owner/viewer boundaries, totals, dashboard rendering and tests.
