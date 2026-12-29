@@ -2,7 +2,11 @@
 
 ## Status
 
-The owner chose a separate Supabase backend and GitHub/Vercel hosting. The destination URL is https://kxpoyguxaxckcjvejbuf.supabase.co. The current Lovable Cloud backend remains unchanged. The destination publishable key and database export are still needed. No migration or external deployment has been performed, and destination connectivity has not been verified.
+The owner chose a separate Supabase backend and GitHub/Vercel hosting. The destination URL is https://kxpoyguxaxckcjvejbuf.supabase.co. Its supplied public publishable key successfully read the destination auth settings (HTTP 200) on 2026-12-29; those settings report Google enabled. This does not verify an actual sign-in, schema, data or permissions. The database export/restoration status is still needed. No migration or external deployment has been performed, and the current Lovable Cloud connection remains unchanged.
+
+Destination public publishable key for the separate Vercel deployment: `sb_publishable_St0MW5uUpLbaZuO68GZXtQ_eQDjde7X`. This is public configuration, not a private server credential. Do not substitute it for the service-role key needed by privileged server writes.
+
+The owner confirmed on 2026-12-29 that the Cloud export has not been downloaded yet. The next step is to start and download it using the Lovable UI below. Keep the archive private: it contains account data and password hashes. Do not share a public download link or commit it to GitHub.
 
 ## Preserve and export
 
