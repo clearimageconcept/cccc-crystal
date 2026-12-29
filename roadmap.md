@@ -6,7 +6,7 @@
 - [x] Add random illustrative avatars to both testimonial profiles.
 - [x] Inventory external hosting dependencies and document safe migration steps.
 - [x] Show both Join Waitlist and See how it works in the header and phone menu.
-- [ ] Prepare migration to the owner’s Supabase and Vercel; retain Lovable Cloud until verified. Waiting for destination project details and the Cloud export.
+- [ ] Prepare migration to the owner’s Supabase and Vercel; retain Lovable Cloud until verified. Destination URL received; waiting for the destination publishable key and Cloud export.
 - [ ] Restrict signup rows and referral channels to the authenticated owner; keep aggregate overview and AI summaries available to invited viewers.
 - [ ] Add rolling last 7-day and last 30-day signup totals for both access levels.
 - [ ] Verify owner/viewer boundaries, totals, dashboard rendering and tests.

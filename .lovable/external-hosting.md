@@ -2,7 +2,7 @@
 
 ## Status
 
-The owner chose a separate Supabase backend and GitHub/Vercel hosting. The current Lovable Cloud backend remains unchanged. Destination project details and the database export are not available yet. No migration or external deployment has been performed.
+The owner chose a separate Supabase backend and GitHub/Vercel hosting. The destination URL is https://kxpoyguxaxckcjvejbuf.supabase.co. The current Lovable Cloud backend remains unchanged. The destination publishable key and database export are still needed. No migration or external deployment has been performed, and destination connectivity has not been verified.
 
 ## Preserve and export
 
