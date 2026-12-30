@@ -168,6 +168,17 @@
   }
 }
 
+@utility btn-white {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
 @utility btn-ink {
   background: var(--button-blue);
   color: white;

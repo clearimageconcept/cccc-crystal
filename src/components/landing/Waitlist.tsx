@@ -244,11 +244,12 @@ export function Waitlist() {
                         <button
                           key={p.name}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => { togglePlatform(p.name); trackCta(`platform:${p.name}`, "waitlist"); }}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                             active
-                              ? "border-button-blue bg-button-blue text-white"
-                              : "border-button-blue bg-white text-button-blue hover:bg-accent"
+                              ? "border-ink bg-ink text-white"
+                              : "border-border bg-white text-ink hover:border-ink"
                           }`}
                         >
                           {active ? <Check className="h-3 w-3" /> : <span className="text-sm">{p.icon}</span>}

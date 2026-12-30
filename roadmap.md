@@ -7,7 +7,9 @@
 - [x] Inventory external hosting dependencies and document safe migration steps.
 - [x] Show both Join Waitlist and See how it works in the header and phone menu.
 - [x] Verify the destination public key against its auth settings; Google is enabled, actual sign-in remains untested.
-- [ ] Prepare migration to the owner’s Supabase and Vercel; retain Lovable Cloud until verified. Destination URL and public key received; owner has not exported Cloud data yet. Waiting for the export, destination restoration and secure destination server credentials.
+- [x] Prepare and PostgreSQL-syntax-check the complete five-table schema for the new waitlist project, with guarded overview and weekly summary functions. Saved as a private setup deliverable; not applied.
+- [ ] Apply the prepared schema in the owner's new waitlist Supabase project and prepare Vercel hosting. New URL and public key received and public auth settings verified; waiting for secure administrative access or owner execution in the destination SQL Editor, then owner sign-in and end-to-end migration checks. Google sign-in is disabled at the new destination. Do not use the previous live-product project or delete Cloud data.
+- [x] Verify the simplified header, white secondary button, three office-avatar business perspectives and black/white platform choices on desktop and phone.
 - [ ] Restrict signup rows and referral channels to the authenticated owner; keep aggregate overview and AI summaries available to invited viewers.
 - [ ] Add rolling last 7-day and last 30-day signup totals for both access levels.
 - [ ] Verify owner/viewer boundaries, totals, dashboard rendering and tests.

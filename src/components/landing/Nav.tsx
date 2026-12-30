@@ -52,13 +52,6 @@ export function Nav() {
 
           <div className="flex items-center gap-2">
             <a
-              href="#how"
-              onClick={() => trackCta("see_how", "nav")}
-              className="btn-primary hidden sm:inline-flex items-center rounded-full px-5 py-2 text-sm font-medium transition"
-            >
-              See how it works
-            </a>
-            <a
               href="#waitlist"
               onClick={() => trackCta("join_waitlist", "nav")}
               className="btn-primary hidden sm:inline-flex items-center rounded-full px-5 py-2 text-sm font-medium transition"
@@ -93,13 +86,6 @@ export function Nav() {
                 {l.label}
               </a>
             ))}
-            <a
-              href="#how"
-              onClick={() => { setOpen(false); trackCta("see_how", "nav_mobile"); }}
-              className="btn-primary mt-2 inline-flex justify-center rounded-full px-5 py-2.5 text-sm font-medium"
-            >
-              See how it works
-            </a>
             <a
               href="#waitlist"
               onClick={() => { setOpen(false); trackCta("join_waitlist", "nav_mobile"); }}

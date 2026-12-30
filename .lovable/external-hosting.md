@@ -2,9 +2,9 @@
 
 ## Status
 
-The owner chose a separate Supabase backend and GitHub/Vercel hosting. The destination URL is https://kxpoyguxaxckcjvejbuf.supabase.co. Its supplied public publishable key successfully read the destination auth settings (HTTP 200) on 2026-12-29; those settings report Google enabled. This does not verify an actual sign-in, schema, data or permissions. The database export/restoration status is still needed. No migration or external deployment has been performed, and the current Lovable Cloud connection remains unchanged.
+The owner chose a separate Supabase backend and GitHub/Vercel hosting. The previously supplied project is for the live product, not the waitlist, and is no longer the migration destination. The new waitlist destination is https://btizazkhbadzhggchlob.supabase.co. Its public key successfully read auth settings (HTTP 200) on 2026-12-30; Google sign-in is disabled. This verifies public configuration only, not tables, permissions, sign-in or writes. No external migration or deployment has been performed, and the current Lovable Cloud connection remains unchanged. Do not delete the current Cloud database or send waitlist data to the live-product project.
 
-Destination public publishable key for the separate Vercel deployment: `sb_publishable_St0MW5uUpLbaZuO68GZXtQ_eQDjde7X`. This is public configuration, not a private server credential. Do not substitute it for the service-role key needed by privileged server writes.
+The new waitlist destination public publishable key is `sb_publishable_zFR0S6kEj_ee5YxdOKcFsQ_c9MGzkvH`. This public key cannot execute schema changes. The previously supplied key belongs to the live-product project and must not be used. Secure administrative access to the new destination is still needed before tables can be created there.
 
 The owner confirmed on 2026-12-29 that the Cloud export has not been downloaded yet. The next step is to start and download it using the Lovable UI below. Keep the archive private: it contains account data and password hashes. Do not share a public download link or commit it to GitHub.
 
@@ -25,6 +25,8 @@ Use More → Database → Manage → Settings → Export data in Lovable. Start 
 - vite.config.ts uses Lovable's TanStack configuration wrapper. Verify the actual Vercel server output rather than treating this app as a static frontend.
 
 ## Destination preparation
+
+The fresh-project setup SQL is saved in `.lovable/waitlist-external-schema.sql` and provided to the owner as `ciroas-waitlist-schema.sql`. PostgreSQL syntax parsing passed for all 83 statements. It creates the five application tables and the existing guarded dashboard functions, including 7/30-day overview totals and safe weekly reports. It refuses to proceed if any application table already exists. It has not been applied or tested against a destination database. The public key does not provide schema-creation access; the owner can execute it in the new Supabase project's SQL Editor. It creates no auth accounts and imports no existing data. Owner role assignment only runs for an already confirmed owner account; repeat that final statement after real owner sign-in if necessary. Do not replay this bootstrap over a restored Cloud export.
 
 1. Obtain the owner's Supabase project URL and publishable key. Store private destination credentials only in secure environment settings, never chat or Git.
 2. Restore the exported archive into a separate destination using the documented PostgreSQL restore process. Preserve UUIDs and relationships. Do not apply the existing CREATE migrations a second time over the restored schema.

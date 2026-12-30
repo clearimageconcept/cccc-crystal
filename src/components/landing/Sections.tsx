@@ -1,5 +1,6 @@
-import fashionAvatar from "@/assets/testimonial-fashion.webp.asset.json";
-import apartmentsAvatar from "@/assets/testimonial-apartments.webp.asset.json";
+import fashionAvatar from "@/assets/testimonial-obsgini-office.webp.asset.json";
+import apartmentsAvatar from "@/assets/testimonial-icempire-office.webp.asset.json";
+import designAvatar from "@/assets/testimonial-dleading-office.webp.asset.json";
 import {
   SiGoogleads,
   SiMeta,
@@ -244,6 +245,10 @@ export function Testimonials() {
       q: "An apartment booking matters more to us than a busy ad dashboard. We'd use CIROAS to compare channels and plan our spend around guests looking for a serviced apartment in Lagos.",
       n: "Icempire Shortlet", r: "Short-let serviced apartments · Lagos, Nigeria", avatar: apartmentsAvatar.url,
     },
+    {
+      q: "A beautiful website is only part of the journey. As a web design and development team, we'd use CIROAS to help clients connect their advertising budgets with enquiries, leads and the goals their websites are built to achieve.",
+      n: "Dleading web design", r: "Website design & development", avatar: designAvatar.url,
+    },
   ];
   return (
     <section className="relative py-24">
@@ -252,8 +257,8 @@ export function Testimonials() {
           eyebrow="From the marketing community"
           title={<>What marketers are <span className="gradient-text">saying.</span></>}
         />
-        <p className="mb-8 text-center text-sm text-muted-foreground">Draft quotes tailored to these businesses, not verified customer endorsements. Avatars are illustrations, not customer photos.</p>
-        <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-x-10">
+        <p className="mb-8 text-center text-sm text-muted-foreground">Illustrative business perspectives</p>
+        <div className="mx-auto grid max-w-5xl grid-cols-1 md:grid-cols-3 gap-x-10">
           {items.map((t) => (
             <figure key={t.n} className="testimonial-editorial py-8 border-t border-border flex flex-col">
               <span className="text-primary text-4xl font-display" aria-hidden="true">“</span>
@@ -263,7 +268,7 @@ export function Testimonials() {
               <figcaption className="mt-6 flex items-center gap-3">
                 <img
                   src={t.avatar}
-                  alt={`Illustrative avatar for ${t.n}, not a customer photo`}
+                  alt={`Office-themed avatar for ${t.n}`}
                   width={44}
                   height={44}
                   loading="lazy"
